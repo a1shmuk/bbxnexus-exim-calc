@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {calculate} from '../src/engine.js';import {example} from '../src/examples.js';
+test('invalid registry country is a compliance gap for item origin',()=>{const m=example();m.items[0].origin='ZZ';assert.match(calculate(m).compliance.join(' | '),/origin missing\/invalid/);});
+test('unrelated routes require general preference review, not India-UAE CEPA',()=>{const m=example();m.customsMode='generic';m.dispatch='US';m.destination='GB';m.items[0].origin='US';m.items[0].evidence.cepa={status:'Missing'};const c=calculate(m).compliance.join(' | ');assert.doesNotMatch(c,/CEPA/);assert.match(c,/preference review missing/);});
+test('India-UAE route still requires CEPA review',()=>{const m=example();m.items[0].evidence.cepa={status:'Missing'};assert.match(calculate(m).compliance.join(' | '),/CEPA review missing/);});

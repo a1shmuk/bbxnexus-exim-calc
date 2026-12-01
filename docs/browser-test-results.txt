@@ -1,0 +1,4 @@
+BBXNexus EXIM Calc — browser acceptance status
+Historical record only. Later limited Chromium checks are in TEST_REPORT.md; full browser acceptance remains incomplete.
+Historical v0.2.0 attempt before rebranding: BLOCKED by managed Chromium policy (net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:18081/).
+Browser acceptance is not certified by the branding changes. Re-run tests/browser_smoke.py on a local supported browser.

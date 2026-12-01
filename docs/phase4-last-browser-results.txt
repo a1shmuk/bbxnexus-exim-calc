@@ -1,0 +1,35 @@
+Final translation and CSV XSS checks, fictional data
+Browser: chromium / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: chromium / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: chromium / i18n-browser
+PASS Marathi dynamic validation error
+Browser: firefox / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: firefox / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: firefox / i18n-browser
+PASS Marathi dynamic validation error
+Browser: webkit / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: webkit / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: webkit / i18n-browser
+PASS Marathi dynamic validation error
+Final screenshots: chromium browser-acceptance
+PASS served fictional machine
+PASS mandatory agricultural fixture
+PASS language switch
+PASS viewport 320
+PASS viewport 360
+PASS viewport 390
+PASS viewport 768
+PASS viewport 1024
+PASS viewport 1440
+PASS theme and translation
+PASS initial keyboard focus
+PASS print CSS
+PASS standalone file
+PASS no JS exceptions or external requests
+ALL LAST CHECKS PASS

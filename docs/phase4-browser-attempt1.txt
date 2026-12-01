@@ -1,0 +1,33 @@
+Phase 4 browser acceptance — fictional data, 2026-12-01
+Browser: chromium / browser-acceptance
+PASS served fictional machine
+PASS mandatory agricultural fixture
+PASS language switch
+PASS viewport 320
+PASS viewport 360
+PASS viewport 390
+PASS viewport 768
+PASS viewport 1024
+PASS viewport 1440
+PASS theme and translation
+PASS initial keyboard focus
+PASS print CSS
+PASS standalone file
+PASS no JS exceptions or external requests
+Browser: chromium / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+locator.setInputFiles: Error: strict mode violation: locator('#quote-workspace').locator('input[type=file]') resolved to 2 elements:
+    1) <input hidden="" type="file" accept=".json,application/json"/> aka locator('input[type="file"]').first()
+    2) <input hidden="" type="file" accept=".csv,text/csv"/> aka locator('input[type="file"]').nth(1)
+
+Call log:
+  - waiting for locator('#quote-workspace').locator('input[type=file]')
+
+    at async tests\workspace-browser.cjs:10:2 {
+  log: [
+    "  - waiting for locator('#quote-workspace').locator('input[type=file]')"
+  ]
+}

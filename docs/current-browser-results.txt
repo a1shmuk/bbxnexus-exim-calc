@@ -1,0 +1,8 @@
+Browser verification, 2026-12-01. See TEST_REPORT.md for scope and limitations.
+PASS Chromium, Firefox, WebKit: selected served-page example, language/theme, six viewport, initial keyboard, print CSS, offline HTML, no unexpected external requests in smoke test.
+PASS Chromium, Firefox, WebKit: served quotation save/edit/reopen/rename/duplicate/search/compare, JSON backup/import, CSV download, deletion and malicious JSON rejection.
+PASS Chromium, Firefox, WebKit: standalone file quotation workspace; served generic manual estimate and dated financing workflow.
+PASS Chromium: selected axe rules in quick/light and advanced/dark; rendered HTML injection probe; fictional A4 PDF generation.
+NOT TESTED: complete manual keyboard/screen-reader review, all product/payment/country workflows, real commercial validation and public beta acceptance.
+PASS Chromium: keyboard focus indicator, expandable workspace and keyboard-triggered action.
+PASS Chromium, Firefox, WebKit: unsaved edits require confirmation before starting a new quotation, including after calculation.

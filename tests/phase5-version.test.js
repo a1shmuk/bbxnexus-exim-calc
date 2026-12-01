@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+test('candidate version is consistent in package, modular page and standalone',()=>{const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');assert.equal(JSON.parse(read('package.json')).version,'1.0.0-beta.1');for(const f of ['index.html','BBXNexus_EXIM_Calc_Offline.html'])assert.match(read(f),/v1\.0\.0-beta\.1 · Local only/);});

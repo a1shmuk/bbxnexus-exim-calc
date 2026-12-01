@@ -1,0 +1,59 @@
+Final unchanged build browser suite — fictional data, 2026-12-01
+Standalone before: BFAEF2FFC46F303FE519938A90FE47B8B79917AD5EA12DF268459B80AB293CA8
+Browser: chromium / browser-acceptance
+PASS served fictional machine
+PASS mandatory agricultural fixture
+PASS language switch
+PASS viewport 320
+PASS viewport 360
+PASS viewport 390
+PASS viewport 768
+PASS viewport 1024
+PASS viewport 1440
+PASS theme and translation
+PASS initial keyboard focus
+PASS print CSS
+PASS standalone file
+PASS no JS exceptions or external requests
+Browser: chromium / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: chromium / generic-browser
+PASS worldwide manual estimate and save/reopen
+Browser: chromium / cashflow-browser
+PASS dated financing, interest, persistence
+Browser: chromium / terms-payment-browser
+PASS Incoterm EXW
+PASS Incoterm FCA
+PASS Incoterm FAS
+PASS Incoterm FOB
+PASS Incoterm CFR
+PASS Incoterm CIF
+PASS Incoterm CPT
+PASS Incoterm CIP
+PASS Incoterm DAP
+PASS Incoterm DPU
+PASS Incoterm DDP
+PASS DDP independent valuation
+PASS payment advance
+PASS payment split
+PASS payment tt
+PASS payment lcSight
+PASS payment lcUsance
+PASS payment dp
+PASS payment da
+PASS payment open
+PASS payment consignment
+PASS payment escrow
+PASS payment custom
+PASS payment milestones
+Browser: chromium / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI

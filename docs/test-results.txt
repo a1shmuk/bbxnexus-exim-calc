@@ -1,0 +1,620 @@
+
+> bbxnexus-exim-calc@0.2.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: public brand appears in page title, header and footer in both distributions
+ok 1 - public brand appears in page title, header and footer in both distributions
+  ---
+  duration_ms: 2.183612
+  type: 'test'
+  ...
+# Subtest: repository slug and offline artifact agree across package, docs and CI
+ok 2 - repository slug and offline artifact agree across package, docs and CI
+  ---
+  duration_ms: 0.79568
+  type: 'test'
+  ...
+# Subtest: exact decimal arithmetic and rounding
+ok 3 - exact decimal arithmetic and rounding
+  ---
+  duration_ms: 2.621183
+  type: 'test'
+  ...
+# Subtest: machine parts end-to-end FCA piece quote + landed + ceiling
+ok 4 - machine parts end-to-end FCA piece quote + landed + ceiling
+  ---
+  duration_ms: 21.206187
+  type: 'test'
+  ...
+# Subtest: textile EXW uses kg and actual saleable/invoiced quantity
+ok 5 - textile EXW uses kg and actual saleable/invoiced quantity
+  ---
+  duration_ms: 6.098185
+  type: 'test'
+  ...
+# Subtest: required agri fixture, supplier cap floor to paise
+ok 6 - required agri fixture, supplier cap floor to paise
+  ---
+  duration_ms: 3.622443
+  type: 'test'
+  ...
+# Subtest: different saleable and invoiced quantities
+ok 7 - different saleable and invoiced quantities
+  ---
+  duration_ms: 3.270622
+  type: 'test'
+  ...
+# Subtest: blank differs from explicit zero and N/A
+ok 8 - blank differs from explicit zero and N/A
+  ---
+  duration_ms: 6.032316
+  type: 'test'
+  ...
+# Subtest: invalid FX blocks result; missing buyer FX partial only
+ok 9 - invalid FX blocks result; missing buyer FX partial only
+  ---
+  duration_ms: 4.784484
+  type: 'test'
+  ...
+# Subtest: markup versus margin, 100% margin invalid
+ok 10 - markup versus margin, 100% margin invalid
+  ---
+  duration_ms: 9.011598
+  type: 'test'
+  ...
+# Subtest: landed cap differs from quote cap; next cent breaches
+ok 11 - landed cap differs from quote cap; next cent breaches
+  ---
+  duration_ms: 7.835494
+  type: 'test'
+  ...
+# Subtest: infeasible cap
+ok 12 - infeasible cap
+  ---
+  duration_ms: 0.585663
+  type: 'test'
+  ...
+# Subtest: shipment cap applies all items and allocates shared costs by weight
+ok 13 - shipment cap applies all items and allocates shared costs by weight
+  ---
+  duration_ms: 5.428205
+  type: 'test'
+  ...
+# Subtest: per-unit charges use explicit selected quantity and item
+ok 14 - per-unit charges use explicit selected quantity and item
+  ---
+  duration_ms: 2.090232
+  type: 'test'
+  ...
+# Subtest: duplicate reference and overlapping category rejected
+ok 15 - duplicate reference and overlapping category rejected
+  ---
+  duration_ms: 0.697021
+  type: 'test'
+  ...
+# Subtest: buyer direct charge cannot also be in seller quote
+ok 16 - buyer direct charge cannot also be in seller quote
+  ---
+  duration_ms: 0.390579
+  type: 'test'
+  ...
+# Subtest: seller outside quote reimbursed once, not marked up
+ok 17 - seller outside quote reimbursed once, not marked up
+  ---
+  duration_ms: 2.63288
+  type: 'test'
+  ...
+# Subtest: missing standard charge remains partial
+ok 18 - missing standard charge remains partial
+  ---
+  duration_ms: 0.330819
+  type: 'test'
+  ...
+# Subtest: multiple custom charges allowed except duplicate fingerprint
+ok 19 - multiple custom charges allowed except duplicate fingerprint
+  ---
+  duration_ms: 3.111712
+  type: 'test'
+  ...
+# Subtest: customs FX separate from commercial payment FX; rates and bases explicit
+ok 20 - customs FX separate from commercial payment FX; rates and bases explicit
+  ---
+  duration_ms: 13.064108
+  type: 'test'
+  ...
+# Subtest: manual customs valuation in USD uses separate conversion and fixed landed-cap caveat
+ok 21 - manual customs valuation in USD uses separate conversion and fixed landed-cap caveat
+  ---
+  duration_ms: 4.892588
+  type: 'test'
+  ...
+# Subtest: partial known duty is included when tax rate blank
+ok 22 - partial known duty is included when tax rate blank
+  ---
+  duration_ms: 4.294346
+  type: 'test'
+  ...
+# Subtest: zero duty and tax explicit, not a preference inference
+ok 23 - zero duty and tax explicit, not a preference inference
+  ---
+  duration_ms: 5.126129
+  type: 'test'
+  ...
+# Subtest: verified source requires user attestation, URL, date and notes; CEPA extra proof
+ok 24 - verified source requires user attestation, URL, date and notes; CEPA extra proof
+  ---
+  duration_ms: 0.919216
+  type: 'test'
+  ...
+# Subtest: CEPA never changes duty; verified origin mismatch detected
+ok 25 - CEPA never changes duty; verified origin mismatch detected
+  ---
+  duration_ms: 5.786495
+  type: 'test'
+  ...
+# Subtest: unsupported corridor or Incoterm refuses numeric results
+ok 26 - unsupported corridor or Incoterm refuses numeric results
+  ---
+  duration_ms: 0.215685
+  type: 'test'
+  ...
+# Subtest: quantity invalid or blank, mixed units never aggregated
+ok 27 - quantity invalid or blank, mixed units never aggregated
+  ---
+  duration_ms: 0.552082
+  type: 'test'
+  ...
+# Subtest: blank model yields partial, not complete zero estimate
+ok 28 - blank model yields partial, not complete zero estimate
+  ---
+  duration_ms: 0.273662
+  type: 'test'
+  ...
+# Subtest: inverse works when selected supplier rate is unknown, forward estimate stays partial
+ok 29 - inverse works when selected supplier rate is unknown, forward estimate stays partial
+  ---
+  duration_ms: 5.154853
+  type: 'test'
+  ...
+# Subtest: IN-AE EXW complete, no double counting
+ok 30 - IN-AE EXW complete, no double counting
+  ---
+  duration_ms: 3.736014
+  type: 'test'
+  ...
+# Subtest: IN-AE FCA complete, no double counting
+ok 31 - IN-AE FCA complete, no double counting
+  ---
+  duration_ms: 0.784683
+  type: 'test'
+  ...
+# Subtest: IN-AE FAS complete, no double counting
+ok 32 - IN-AE FAS complete, no double counting
+  ---
+  duration_ms: 1.326109
+  type: 'test'
+  ...
+# Subtest: IN-AE FOB complete, no double counting
+ok 33 - IN-AE FOB complete, no double counting
+  ---
+  duration_ms: 0.462287
+  type: 'test'
+  ...
+# Subtest: IN-AE CFR complete, no double counting
+ok 34 - IN-AE CFR complete, no double counting
+  ---
+  duration_ms: 0.277198
+  type: 'test'
+  ...
+# Subtest: IN-AE CIF complete, no double counting
+ok 35 - IN-AE CIF complete, no double counting
+  ---
+  duration_ms: 0.350969
+  type: 'test'
+  ...
+# Subtest: IN-AE CPT complete, no double counting
+ok 36 - IN-AE CPT complete, no double counting
+  ---
+  duration_ms: 0.288826
+  type: 'test'
+  ...
+# Subtest: IN-AE CIP complete, no double counting
+ok 37 - IN-AE CIP complete, no double counting
+  ---
+  duration_ms: 0.307013
+  type: 'test'
+  ...
+# Subtest: IN-AE DAP complete, no double counting
+ok 38 - IN-AE DAP complete, no double counting
+  ---
+  duration_ms: 0.582829
+  type: 'test'
+  ...
+# Subtest: IN-AE DPU complete, no double counting
+ok 39 - IN-AE DPU complete, no double counting
+  ---
+  duration_ms: 0.514907
+  type: 'test'
+  ...
+# Subtest: IN-AE DDP complete, no double counting
+ok 40 - IN-AE DDP complete, no double counting
+  ---
+  duration_ms: 0.440273
+  type: 'test'
+  ...
+# Subtest: AE-IN EXW complete, no double counting
+ok 41 - AE-IN EXW complete, no double counting
+  ---
+  duration_ms: 0.408626
+  type: 'test'
+  ...
+# Subtest: AE-IN FCA complete, no double counting
+ok 42 - AE-IN FCA complete, no double counting
+  ---
+  duration_ms: 0.26542
+  type: 'test'
+  ...
+# Subtest: AE-IN FAS complete, no double counting
+ok 43 - AE-IN FAS complete, no double counting
+  ---
+  duration_ms: 0.373272
+  type: 'test'
+  ...
+# Subtest: AE-IN FOB complete, no double counting
+ok 44 - AE-IN FOB complete, no double counting
+  ---
+  duration_ms: 0.555658
+  type: 'test'
+  ...
+# Subtest: AE-IN CFR complete, no double counting
+ok 45 - AE-IN CFR complete, no double counting
+  ---
+  duration_ms: 0.257028
+  type: 'test'
+  ...
+# Subtest: AE-IN CIF complete, no double counting
+ok 46 - AE-IN CIF complete, no double counting
+  ---
+  duration_ms: 0.330388
+  type: 'test'
+  ...
+# Subtest: AE-IN CPT complete, no double counting
+ok 47 - AE-IN CPT complete, no double counting
+  ---
+  duration_ms: 0.204268
+  type: 'test'
+  ...
+# Subtest: AE-IN CIP complete, no double counting
+ok 48 - AE-IN CIP complete, no double counting
+  ---
+  duration_ms: 0.275826
+  type: 'test'
+  ...
+# Subtest: AE-IN DAP complete, no double counting
+ok 49 - AE-IN DAP complete, no double counting
+  ---
+  duration_ms: 0.203326
+  type: 'test'
+  ...
+# Subtest: AE-IN DPU complete, no double counting
+ok 50 - AE-IN DPU complete, no double counting
+  ---
+  duration_ms: 0.184738
+  type: 'test'
+  ...
+# Subtest: AE-IN DDP complete, no double counting
+ok 51 - AE-IN DDP complete, no double counting
+  ---
+  duration_ms: 0.203396
+  type: 'test'
+  ...
+# Subtest: FAS rejects air transport
+ok 52 - FAS rejects air transport
+  ---
+  duration_ms: 0.386423
+  type: 'test'
+  ...
+# Subtest: FOB rejects air transport
+ok 53 - FOB rejects air transport
+  ---
+  duration_ms: 0.216606
+  type: 'test'
+  ...
+# Subtest: CFR rejects air transport
+ok 54 - CFR rejects air transport
+  ---
+  duration_ms: 0.192119
+  type: 'test'
+  ...
+# Subtest: CIF rejects air transport
+ok 55 - CIF rejects air transport
+  ---
+  duration_ms: 0.187924
+  type: 'test'
+  ...
+# Subtest: DDP manual duty is seller cost and only in quote, DAP buyer duty
+ok 56 - DDP manual duty is seller cost and only in quote, DAP buyer duty
+  ---
+  duration_ms: 0.471862
+  type: 'test'
+  ...
+# Subtest: DDP quote-linked customs not silently calculated
+ok 57 - DDP quote-linked customs not silently calculated
+  ---
+  duration_ms: 0.390209
+  type: 'test'
+  ...
+# Subtest: India customs layers independently computed: BCD, SWS, IGST, cess
+ok 58 - India customs layers independently computed: BCD, SWS, IGST, cess
+  ---
+  duration_ms: 0.569088
+  type: 'test'
+  ...
+# Subtest: India missing SWS not zero; UAE ignores India layers
+ok 59 - India missing SWS not zero; UAE ignores India layers
+  ---
+  duration_ms: 4.328617
+  type: 'test'
+  ...
+# Subtest: India tax base must be value plus duty
+ok 60 - India tax base must be value plus duty
+  ---
+  duration_ms: 0.215935
+  type: 'test'
+  ...
+# Subtest: insurance required for CIF and CIP
+ok 61 - insurance required for CIF and CIP
+  ---
+  duration_ms: 0.365752
+  type: 'test'
+  ...
+# Subtest: Payment method advance schedule reconciles
+ok 62 - Payment method advance schedule reconciles
+  ---
+  duration_ms: 4.239863
+  type: 'test'
+  ...
+# Subtest: Payment method split schedule reconciles
+ok 63 - Payment method split schedule reconciles
+  ---
+  duration_ms: 3.722813
+  type: 'test'
+  ...
+# Subtest: Payment method tt schedule reconciles
+ok 64 - Payment method tt schedule reconciles
+  ---
+  duration_ms: 3.60123
+  type: 'test'
+  ...
+# Subtest: Payment method lcSight schedule reconciles
+ok 65 - Payment method lcSight schedule reconciles
+  ---
+  duration_ms: 2.46052
+  type: 'test'
+  ...
+# Subtest: Payment method lcUsance schedule reconciles
+ok 66 - Payment method lcUsance schedule reconciles
+  ---
+  duration_ms: 5.964894
+  type: 'test'
+  ...
+# Subtest: Payment method dp schedule reconciles
+ok 67 - Payment method dp schedule reconciles
+  ---
+  duration_ms: 5.907638
+  type: 'test'
+  ...
+# Subtest: Payment method da schedule reconciles
+ok 68 - Payment method da schedule reconciles
+  ---
+  duration_ms: 5.787327
+  type: 'test'
+  ...
+# Subtest: Payment method open schedule reconciles
+ok 69 - Payment method open schedule reconciles
+  ---
+  duration_ms: 2.381511
+  type: 'test'
+  ...
+# Subtest: Payment method consignment schedule reconciles
+ok 70 - Payment method consignment schedule reconciles
+  ---
+  duration_ms: 2.654643
+  type: 'test'
+  ...
+# Subtest: Payment method escrow schedule reconciles
+ok 71 - Payment method escrow schedule reconciles
+  ---
+  duration_ms: 2.232406
+  type: 'test'
+  ...
+# Subtest: Payment method custom schedule reconciles
+ok 72 - Payment method custom schedule reconciles
+  ---
+  duration_ms: 3.100385
+  type: 'test'
+  ...
+# Subtest: Payment method milestones schedule reconciles
+ok 73 - Payment method milestones schedule reconciles
+  ---
+  duration_ms: 5.157928
+  type: 'test'
+  ...
+# Subtest: 30% advance and 70% balance; explicit finance included only once
+ok 74 - 30% advance and 70% balance; explicit finance included only once
+  ---
+  duration_ms: 3.990543
+  type: 'test'
+  ...
+# Subtest: payment invalid percentages and incomplete financing
+ok 75 - payment invalid percentages and incomplete financing
+  ---
+  duration_ms: 0.511551
+  type: 'test'
+  ...
+# Subtest: DDP reverse cap uses fixed declared valuation
+ok 76 - DDP reverse cap uses fixed declared valuation
+  ---
+  duration_ms: 2.620311
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE EXW: 12 payment methods
+ok 77 - Cross matrix IN-AE EXW: 12 payment methods
+  ---
+  duration_ms: 6.381833
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE FCA: 12 payment methods
+ok 78 - Cross matrix IN-AE FCA: 12 payment methods
+  ---
+  duration_ms: 1.739262
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE FAS: 12 payment methods
+ok 79 - Cross matrix IN-AE FAS: 12 payment methods
+  ---
+  duration_ms: 0.887348
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE FOB: 12 payment methods
+ok 80 - Cross matrix IN-AE FOB: 12 payment methods
+  ---
+  duration_ms: 1.120329
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE CFR: 12 payment methods
+ok 81 - Cross matrix IN-AE CFR: 12 payment methods
+  ---
+  duration_ms: 0.939597
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE CIF: 12 payment methods
+ok 82 - Cross matrix IN-AE CIF: 12 payment methods
+  ---
+  duration_ms: 3.452827
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE CPT: 12 payment methods
+ok 83 - Cross matrix IN-AE CPT: 12 payment methods
+  ---
+  duration_ms: 0.871534
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE CIP: 12 payment methods
+ok 84 - Cross matrix IN-AE CIP: 12 payment methods
+  ---
+  duration_ms: 2.415762
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE DAP: 12 payment methods
+ok 85 - Cross matrix IN-AE DAP: 12 payment methods
+  ---
+  duration_ms: 0.832034
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE DPU: 12 payment methods
+ok 86 - Cross matrix IN-AE DPU: 12 payment methods
+  ---
+  duration_ms: 7.813151
+  type: 'test'
+  ...
+# Subtest: Cross matrix IN-AE DDP: 12 payment methods
+ok 87 - Cross matrix IN-AE DDP: 12 payment methods
+  ---
+  duration_ms: 1.28661
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN EXW: 12 payment methods
+ok 88 - Cross matrix AE-IN EXW: 12 payment methods
+  ---
+  duration_ms: 1.024334
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN FCA: 12 payment methods
+ok 89 - Cross matrix AE-IN FCA: 12 payment methods
+  ---
+  duration_ms: 2.263383
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN FAS: 12 payment methods
+ok 90 - Cross matrix AE-IN FAS: 12 payment methods
+  ---
+  duration_ms: 2.788494
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN FOB: 12 payment methods
+ok 91 - Cross matrix AE-IN FOB: 12 payment methods
+  ---
+  duration_ms: 0.851314
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN CFR: 12 payment methods
+ok 92 - Cross matrix AE-IN CFR: 12 payment methods
+  ---
+  duration_ms: 1.005246
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN CIF: 12 payment methods
+ok 93 - Cross matrix AE-IN CIF: 12 payment methods
+  ---
+  duration_ms: 5.714908
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN CPT: 12 payment methods
+ok 94 - Cross matrix AE-IN CPT: 12 payment methods
+  ---
+  duration_ms: 3.146184
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN CIP: 12 payment methods
+ok 95 - Cross matrix AE-IN CIP: 12 payment methods
+  ---
+  duration_ms: 3.022878
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN DAP: 12 payment methods
+ok 96 - Cross matrix AE-IN DAP: 12 payment methods
+  ---
+  duration_ms: 1.002612
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN DPU: 12 payment methods
+ok 97 - Cross matrix AE-IN DPU: 12 payment methods
+  ---
+  duration_ms: 1.324167
+  type: 'test'
+  ...
+# Subtest: Cross matrix AE-IN DDP: 12 payment methods
+ok 98 - Cross matrix AE-IN DDP: 12 payment methods
+  ---
+  duration_ms: 1.452039
+  type: 'test'
+  ...
+# Subtest: missing payment assessment is partial; 100% advance cannot have future balance
+ok 99 - missing payment assessment is partial; 100% advance cannot have future balance
+  ---
+  duration_ms: 0.407024
+  type: 'test'
+  ...
+# Subtest: custom multiple installments exact reconciliation and signed milestone days
+ok 100 - custom multiple installments exact reconciliation and signed milestone days
+  ---
+  duration_ms: 2.884219
+  type: 'test'
+  ...
+# Subtest: offline HTML has inlined CSS/JS and exact calculator engine parity
+ok 101 - offline HTML has inlined CSS/JS and exact calculator engine parity
+  ---
+  duration_ms: 86.865802
+  type: 'test'
+  ...
+1..101
+# tests 101
+# suites 0
+# pass 101
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 302.764467

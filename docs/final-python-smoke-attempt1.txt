@@ -1,0 +1,10 @@
+PASS desktop: default machine quote, landed cost
+PASS desktop: reverse supplier ceiling
+PASS fixture: agri cap
+PASS language toggle
+PASS CIF supported and stale results invalidated
+Traceback (most recent call last):
+  File "tests\browser_smoke.py", line 27, in <module>
+    page.locator('#demo').select_option('textile');page.locator('#load').click();assert 'INR 168300.00' in page.locator('#results').inner_text();print('PASS textile example')
+                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="BBXNexus EXIM Calc — offline-capable worldwide import/export costing calculator with manual customs assumptions"><title>BBXNexus EXIM Calc</title><style>:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142d37;background:#edf2f3;line-height:1.5;--ink:#142d37;--muted:#52636a;--accent:#00675e;--border:#cedadc}*{box-sizing:border-box}body{margin:0}header{background:#12343d;color:white}.shell{max-width:1350px;margin:auto;padding:0 24px}.top{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px}.brand{font-size:15px;letter-spacing:.13em;font-weight:800}.version{font-size:12px;opacity:.8;margin-left:15px}h1{font-size:clamp(28px,4vw,46px);line-height:1.1;letter-spacing:-.035em;margin:8px 0 14px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:8px 0}p{margin:8px 0}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)}.hero{display:grid;grid-template-columns:1fr minmax(220px,300px);align-items:center;gap:32px;padding:36px 0 22px}.hero p{max-width:730px;color:var(--muted)}.hero .eyebrow{color:var(--accent)}.demo-control{display:grid;gap:8px}.notice{padding:12px 16px;border:1px solid #e7c48a;background:#fff5dd;color:#65410b;border-radius:10px;margin-bottom:18px;font-size:14px}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;min-width:0}.step{color:var(--accent);font-size:12px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label,.demo-control label{font-size:13px;font-weight:650;color:var(--ink)}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;padding:9px 10px;border:1px solid #9caeb2;border-radius:7px;background:white;color:var(--ink);min-height:42px;min-width:0}input[type=checkbox]{width:20px;height:20px;align-self:start}button{cursor:pointer;min-height:42px;border-radius:8px;padding:9px 14px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:650}button.secondary{background:white;color:var(--accent)}button.danger{background:white;color:#a02126;border-color:#cf9c9d;font-size:13px}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e7a033;outline-offset:2px}.card{border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;background:#f8fbfb}.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}details{margin:10px 0;border-top:1px solid var(--border);padding-top:8px}summary{cursor:pointer;font-weight:650;font-size:14px;color:#28575b}details .fields{margin-top:10px}.hint,.small{font-size:13px;color:var(--muted)}.result-status{font-weight:700;font-size:14px;color:#795008;background:#fff4d9;padding:8px;border-radius:6px}.metric{border-bottom:1px solid var(--border);padding:13px 0}.metric:last-child{border-bottom:none}.metric strong{display:block;font-size:clamp(21px,3vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:-.02em}.metric span{font-size:13px;color:var(--muted)}.metric p{font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:9px;position:sticky;bottom:12px;background:#edf2f3;padding:8px 0;z-index:2}.actions button{flex:1}.errors{color:#a02126;font-size:14px}.results ul{padding-left:20px;font-size:13px;overflow-wrap:anywhere}.result-line{margin-top:15px;border-top:1px solid var(--border);padding-top:10px;overflow-wrap:anywhere}.result-line dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:13px}.result-line dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.source-panel a{display:block;color:var(--accent);overflow-wrap:anywhere;margin:6px 0}.source-panel{margin-top:16px}footer{font-size:12px;color:var(--muted);padding-bottom:24px!important}.wide{grid-column:1/-1}.print-meta{font-size:13px}.charge-summary{font-size:12px;color:var(--muted)}@media(max-width:850px){.workspace{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:14px}.shell{padding:0 16px}.version{display:block;margin-left:0}.actions{position:static}}@media(max-width:410px){.fields{grid-template-columns:1fr}.panel{padding:14px}.shell{padding:0 10px}}@media print{body{background:white;color:black}header,.hero,.actions,#editor,#lang,footer,.source-panel{display:none!important}.shell{max-width:none;padding:0}.workspace{display:block}.panel,.notice{border:0;padding:0}.metric,.result-line{break-inside:avoid}.result-status{color:black;background:none}.results details{display:block}.results details>summary{display:none}.results details>*{display:block!important}.results details:not([open])>*:not(summary){display:block!important}a{color:black}}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.header-actions button{font-size:13px}.cost-mini{display:grid;gap:8px} @media(max-width:850px){.actions{position:sticky;bottom:0;box-shadow:0 -4px 16px #142d3710}} @media(max-width:410px){.header-actions button{padding:6px 8px}.brand{font-size:12px}.version{font-size:10px}}
+.quickbar{display:flex;justify-content:flex-end;margin:0 0 10px}.quickbar button{min-width:170px}.cost-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cost-sheet>h2,.cost-sheet>.step,.cost-sheet>p,.cost-sheet>button{grid-column:1/-1}.cost-sheet>.card{margin:0}.cost-sheet .card .fields{gap:7px}.advanced .cost-sheet{display:block}.advanced .cost-sheet>.card{margin:12px 0}@media(max-width:650px){.cost-sheet{grid-template-columns:1fr}.quickbar button{width:100%}}@media print{.quickbar{display:none!important}}
+
+/* User-selected dark theme; print remains light for legibility. */
+:root.dark{color-scheme:dark;color:#e6f0f1;background:#102126;--ink:#e6f0f1;--muted:#bfd0d3;--accent:#72d7c8;--border:#436168}
+.dark header{background:#092026}.dark .panel,.dark button.secondary,.dark button.danger{background:#1b3036}.dark .card{background:#243d43}.dark input:not([type=checkbox]),.dark select,.dark textarea{background:#102126;color:var(--ink);border-color:#78969b}.dark button:not(.secondary):not(.danger){background:#72d7c8;color:#092d2c}.dark button.danger{color:#ffb7b7;border-color:#d68888}.dark summary{color:#a3ded7}.dark .notice{background:#493819;color:#fff1d2;border-color:#a7834b}.dark .result-status{background:#4b3b1b;color:#fff0cf}.dark .actions{background:#102126}.dark .errors{color:#ffb7b7}@media print{:root.dark{color-scheme:light;color:black;background:white}.dark .panel{background:white}.dark .result-status{background:white;color:black}}
+
+.quote-actions,.quote-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.quote-actions{margin:12px 0}.quote-row{padding:12px 0;border-bottom:1px solid var(--border)}.quote-row strong{min-width:10rem;overflow-wrap:anywhere}.quote-row label{display:flex;gap:6px;align-items:center}.quote-row input{align-self:center}.quote-list{margin-top:10px}.comparison{border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:12px}.dark .comparison{background:#243d43}@media print{#quote-workspace{display:none!important}}
+
+.cost-sheet>details{grid-column:1/-1}.cost-sheet>details .card{margin:10px 0}.quote-list .quote-row{overflow-wrap:anywhere}
+
+.print-only{display:none}
+@media print{.print-only{display:block}.print-brand{font-weight:800;font-size:16px;letter-spacing:.04em}.results details:not(.print-payment):not(.print-notice){display:none!important}.results .print-payment>summary,.results .print-notice>summary{display:block!important;font-weight:700}.results .print-item>dl{display:none}.results .print-item .print-only dl{display:grid}.results .metric{padding:5px 0}.results .metric strong{font-size:17px}.results .result-line{margin-top:8px;padding-top:5px}.results details{margin:5px 0;padding-top:4px}.results ul{margin:4px 0}.notice{font-size:11px;margin-bottom:4px}}
+
+@page{margin:12mm}@media print{.results .print-payment>dl{display:grid!important;grid-template-columns:1fr auto;gap:3px 12px;font-size:12px}.results .print-payment dd{margin:0;text-align:right}}
+</style></head><body>
+<header><div class="shell top"><div><span class="brand">BBXNexus EXIM Calc</span><span class="version" data-t="version">v1.0.0-beta.1 · Local only</span></div><div class="header-actions"><button id="viewmode" class="secondary" type="button">Advanced mode</button><button id="theme" type="button" class="secondary" aria-pressed="false">Dark theme</button><button id="lang" type="button" class="secondary">मराठी</button></div></div></header>
+<main class="shell"><section class="hero"><div><p class="eyebrow" data-t="corridor">WORLDWIDE IMPORT / EXPORT · COSTING WORKBENCH</p><h1 data-t="headline">Know your cost before you quote.</h1><p data-t="intro">Build an itemized export estimate, test the buyer's ceiling and review the customs assumptions. No account, no live rates.</p></div><div class="demo-control"><label for="demo" data-t="load">Load a fictional example</label><select id="demo"><option value="machine" data-t="machine">Machine parts</option><option value="textile" data-t="textile">Textile</option><option value="agri" data-t="agri">Agricultural goods</option><option value="reverse" data-t="reverse">UAE → India electronics</option><option value="blank" data-t="blank">Blank estimate</option></select><button id="load" type="button" data-t="loadButton">Load example</button></div></section>
+<section id="quote-workspace" class="panel" aria-label="Local quotations"></section>
+<div class="quickbar"><button type="button" id="quickcalc" data-t="calculate">Calculate estimate</button></div><div id="banner" class="notice" role="status"></div>
+<div class="workspace"><div id="editor"></div><aside id="summary" aria-label="Estimate summary"><section class="panel results" id="results" aria-live="polite"></section><div class="actions"><button id="calc" type="button" data-t="calculate">Calculate estimate</button><button id="print" type="button" class="secondary" data-t="print">Print / save PDF</button></div></aside></div>
+<section class="panel source-panel"><h2 data-t="sources">Official source register</h2><p data-t="sourceIntro">Reference links only. Verify the applicable tariff, origin evidence, valuation, taxes and permits yourself. A source label records your attestation, not an independent verification by this app.</p><div id="sources"></div></section>
+</main><footer class="shell" data-t="footer">BBXNexus EXIM Calc · Manual estimates only · No analytics or automatic network requests. Saved quotations stay in this browser.</footer><script>
+"use strict";
+const modules=Object.create(null);
+modules["decimal"]=(()=>{
+// Exact rational arithmetic: no binary floating-point money calculations.
+function gcd(a,b){a=a<0n?-a:a; b=b<0n?-b:b; while(b){[a,b]=[b,a%b]} return a||1n;}
+class D {
+  constructor(n,d=1n){if(!d)throw Error('Division by zero'); if(d<0n){n=-n;d=-d} const g=gcd(n,d);this.n=n/g;this.d=d/g;}
+  static of(v){if(v instanceof D)return v; if(typeof v!=='string'||!/^[-+]?\d{1,15}(\.\d{1,10})?$/.test(v.trim()))throw Error('Invalid decimal');const s=v.trim(), neg=s[0]==='-', [a,b='']=s.replace(/^[-+]/,'').split('.');return new D(BigInt(a+b)*(neg?-1n:1n),10n**BigInt(b.length));}
+  add(v){v=D.of(v);return new D(this.n*v.d+v.n*this.d,this.d*v.d)} sub(v){v=D.of(v);return this.add(new D(-v.n,v.d))} mul(v){v=D.of(v);return new D(this.n*v.n,this.d*v.d)} div(v){v=D.of(v);return new D(this.n*v.d,this.d*v.n)} cmp(v){v=D.of(v);const x=this.n*v.d-v.n*this.d;return x<0n?-1:x>0n?1:0}
+  floorMinor(p=2){const n=this.n*10n**BigInt(p);return n/this.d-(n<0n&&n%this.d!==0n?1n:0n)}
+  ceilMinor(p=2){const n=this.n*10n**BigInt(p);return n/this.d+(n>0n&&n%this.d!==0n?1n:0n)}
+  format(p=2){const neg=this.n<0n, n=(neg?-this.n:this.n)*10n**BigInt(p);const q=n/this.d+(2n*(n%this.d)>=this.d?1n:0n);return (neg&&q?'-':'')+minorString(q,p)}
+}
+function minorString(n,p=2){const neg=n<0n,s=(neg?-n:n).toString().padStart(p+1,'0');return (neg?'-':'')+(p?s.slice(0,-p)+'.'+s.slice(-p):s)}
+const zero=D.of('0'), sum=xs=>xs.reduce((a,b)=>a.add(b),zero);
+
+return {D,zero,sum,minorString};
+})();
+modules["incoterms"]=(()=>{
+// Illustrative cost allocation, NOT contractual/legal determination.
+const termRules={
+ EXW:{name:'Ex Works',risk:'Goods available at named origin place; not loaded',seller:['packing']},
+ FCA:{name:'Free Carrier',risk:'Handover to carrier at named origin place',seller:['packing','handling','inlandTransport','exportClearance']},
+ FAS:{name:'Free Alongside Ship',risk:'Alongside vessel at origin port',seller:['packing','handling','inlandTransport','exportClearance']},
+ FOB:{name:'Free On Board',risk:'On board vessel at origin port',seller:['packing','handling','inlandTransport','exportClearance']},
+ CFR:{name:'Cost and Freight',risk:'On board vessel at origin port',seller:['packing','handling','inlandTransport','exportClearance','freight']},
+ CIF:{name:'Cost, Insurance and Freight',risk:'On board vessel at origin port',seller:['packing','handling','inlandTransport','exportClearance','freight','insurance'],insurance:'Confirm minimum Clauses C or agreed coverage'},
+ CPT:{name:'Carriage Paid To',risk:'Handover to carrier at agreed origin point',seller:['packing','handling','inlandTransport','exportClearance','freight']},
+ CIP:{name:'Carriage and Insurance Paid To',risk:'Handover to carrier at agreed origin point',seller:['packing','handling','inlandTransport','exportClearance','freight','insurance'],insurance:'Confirm Clauses A or agreed coverage'},
+ DAP:{name:'Delivered at Place',risk:'At named destination, ready for unloading',seller:['packing','handling','inlandTransport','exportClearance','freight','localDelivery']},
+ DPU:{name:'Delivered at Place Unloaded',risk:'Unloaded at named destination',seller:['packing','handling','inlandTransport','exportClearance','freight','localDelivery','unloading']},
+ DDP:{name:'Delivered Duty Paid',risk:'At named destination, ready for unloading',seller:['packing','handling','inlandTransport','exportClearance','freight','localDelivery','importClearance'],importSeller:true}
+};
+const maritime=['FAS','FOB','CFR','CIF'];
+function suggestedPayer(term,category){if(['bankFx','custom','destinationHandling'].includes(category))return null;return termRules[term]?.seller.includes(category)?'seller':'buyer';}
+function applyTemplate(model){for(const c of model.charges){const payer=suggestedPayer(model.incoterm,c.category);if(payer){c.payer=payer;c.inQuote=payer==='seller';}}return model;}
+
+return {termRules,maritime,suggestedPayer,applyTemplate};
+})();
+modules["i18n"]=(()=>{
+// Translation of engine diagnostics; interpolated user references remain literal.
+const exact={
+ 'CSV file exceeds 1 MB':'CSV फाइल १ MB पेक्षा मोठी आहे',
+ 'Invalid CSV UTF-8':'CSV ची UTF-8 रचना अवैध आहे',
+ 'CSV control character is not allowed':'CSV मध्ये नियंत्रण अक्षर मान्य नाही',
+ 'Invalid CSV quoting':'CSV मधील अवतरण रचना अवैध आहे',
+ 'Invalid CSV line ending':'CSV ओळीचा शेवट अवैध आहे',
+ 'CSV has too many rows':'CSV मध्ये खूप जास्त ओळी आहेत',
+ 'CSV cell too long':'CSV मधील मजकूर खूप मोठा आहे',
+ 'Invalid CSV item header or row count':'CSV वस्तूंचे शीर्षक किंवा ओळींची संख्या अवैध आहे',
+ 'Invalid CSV route or currency':'CSV मार्ग किंवा चलन अवैध आहे',
+ 'CSV rows must use the same route and currency':'सर्व CSV ओळींमध्ये समान मार्ग आणि चलन आवश्यक आहे',
+ 'Invalid CSV item':'CSV वस्तूची माहिती अवैध आहे',
+ 'Payment assessment missing':'पेमेंट तपशील अपूर्ण आहे',
+ 'Invalid payment method':'पेमेंट पद्धत अवैध आहे',
+ 'Enter 2–20 payment installments':'पेमेंटचे २ ते २० हप्ते भरा',
+ 'Installment day must be whole':'हप्त्याचा दिवस पूर्णांक असावा',
+ 'Installment percentages must total 100%':'हप्त्यांच्या टक्केवारीची बेरीज १००% असावी',
+ 'Advance exceeds 100%':'आगाऊ रक्कम १००% पेक्षा अधिक आहे',
+ '100% advance requires full advance':'१००% आगाऊ पद्धतीत संपूर्ण रक्कम आगाऊ असावी',
+ 'No balance remains; balance days must be zero':'उर्वरित रक्कम नाही; उर्वरित दिवस शून्य असावेत',
+ 'Payment days must be whole':'पेमेंटचे दिवस पूर्णांक असावेत',
+ 'Invalid shipment date':'शिपमेंट तारीख अवैध आहे',
+ 'Finance days must be whole':'वित्तपुरवठ्याचे दिवस पूर्णांक असावेत',
+ 'Select ACT/365 or ACT/360':'ACT/365 किंवा ACT/360 निवडा',
+ 'Invalid financing end date':'वित्तपुरवठ्याची अंतिम तारीख अवैध आहे',
+ 'Enter 1–20 financing cash flows':'१ ते २० वित्तपुरवठा प्रवाह भरा',
+ 'Invalid cash-flow date or date after financing end':'प्रवाहाची तारीख अवैध आहे किंवा अंतिम तारखेनंतर आहे',
+ 'Invalid cash-flow type':'वित्तप्रवाहाचा प्रकार अवैध आहे',
+ 'Cash-flow repayment exceeds outstanding principal':'परतफेड शिल्लक मूळ रकमेपेक्षा अधिक आहे',
+ 'Financing assessment missing':'वित्तपुरवठा तपासणी अपूर्ण आहे',
+ 'Installment due date is outside supported range':'हप्त्याची देय तारीख समर्थित मर्यादेबाहेर आहे',
+ 'Balance due date is outside supported range':'उर्वरित रकमेची देय तारीख समर्थित मर्यादेबाहेर आहे',
+ 'Invalid finance payer':'वित्तपुरवठा खर्च भरणारा अवैध आहे',
+ 'Maritime Incoterm requires sea transport':'या समुद्री Incoterm साठी समुद्र वाहतूक निवडा',
+ 'Unsupported reporting currency':'हिशोबाचे चलन समर्थित नाही',
+ 'Named delivery point missing':'ठरलेले सुपूर्दगी ठिकाण अपूर्ण आहे',
+ 'Transport mode missing':'वाहतूक प्रकार अपूर्ण आहे',
+ 'At least one item required':'किमान एक वस्तू आवश्यक आहे',
+ 'Invalid profit mode':'नफा मोजण्याची पद्धत अवैध आहे',
+ 'Margin must be below 100%':'मार्जिन १००% पेक्षा कमी असावे',
+ 'Required seller insurance cost/coverage needs confirmation':'विक्रेत्याचा आवश्यक विमा खर्च आणि संरक्षण तपासा',
+ 'Financing calculated separately; confirm no interest duplicated in Bank/FX or custom charges':'वित्तखर्च वेगळा मोजला आहे; तो बँक/FX किंवा इतर खर्चात पुन्हा नाही याची खात्री करा',
+ 'DDP: confirm seller can legally act as importer and pay import taxes at destination':'DDP: विक्रेत्याला गंतव्य देशात आयातदार म्हणून काम करता येते व कर भरता येतात याची खात्री करा',
+ 'DDP estimate uses independent declared customs value; recheck valuation and tax treatment before quoting':'DDP अंदाज स्वतंत्र घोषित सीमाशुल्क मूल्य वापरतो; कोटेशनपूर्वी मूल्यांकन व कर तपासा',
+ 'Generic manual customs amounts; no legal or compliance determination':'मॅन्युअल सीमाशुल्क रक्कम; कायदेशीर किंवा अनुपालन निर्णय दिलेला नाही',
+ 'Singapore GST estimate: user-confirmed value, duties and rate; exemptions and valuation require independent review':'सिंगापूर GST अंदाज वापरकर्त्याने भरलेल्या मूल्य, शुल्क व दरावर आधारित आहे; सवलती आणि मूल्यांकन स्वतंत्र तपासा',
+ 'Limited jurisdiction estimate: user-confirmed valuation, payable duties and rate; exemptions, other levies and recovery require independent review':'मर्यादित देशनिहाय अंदाज वापरकर्त्याच्या मूल्य, शुल्क व दरावर आधारित आहे; सवलती, इतर कर व परतावा स्वतंत्र तपासा',
+ 'Select valid cap scope, basis and supplier item':'मर्यादेची योग्य व्याप्ती, आधार आणि पुरवठादार वस्तू निवडा',
+ 'Cap unavailable: relevant estimate incomplete':'अंदाज अपूर्ण असल्याने कमाल मर्यादा उपलब्ध नाही',
+ 'Invalid cap amount':'कमाल मर्यादेची रक्कम अवैध आहे',
+ 'Missing invoiced quantity':'बिलातील प्रमाण अपूर्ण आहे',
+ 'Missing supplier FX or quantity':'पुरवठादार विनिमय दर किंवा प्रमाण अपूर्ण आहे',
+ 'Cap unavailable: zero-rate valuation invalid; use a valid manual valuation or adjust inputs':'शून्य दरावरील मूल्यांकन अवैध आहे; योग्य मॅन्युअल मूल्य भरा किंवा इनपुट बदला',
+ 'Infeasible even at zero supplier rate':'पुरवठादार दर शून्य असतानाही मर्यादा साध्य होत नाही',
+ 'Cap exceeds supported numeric range':'कमाल मर्यादा समर्थित संख्यात्मक मर्यादेबाहेर आहे',
+ 'Confirm minimum Clauses C or agreed coverage':'किमान Clauses C किंवा मान्य विमा संरक्षण तपासा',
+ 'Confirm Clauses A or agreed coverage':'Clauses A किंवा मान्य विमा संरक्षण तपासा',
+ 'Invalid country or currency':'देश किंवा चलन अवैध आहे',
+ 'File or storage exceeds 1 MB':'फाइल किंवा संग्रह १ MB पेक्षा मोठा आहे',
+ 'File exceeds 1 MB':'फाइल १ MB पेक्षा मोठी आहे',
+ 'Duplicate quotation IDs':'कोटेशन ओळखी पुनरावृत्त झाल्या आहेत',
+ 'Quotation name must contain 1–120 characters':'कोटेशन नावात १ ते १२० अक्षरे असावीत',
+ 'Unsupported quotation file version or size':'कोटेशन फाइलची आवृत्ती किंवा आकार समर्थित नाही',
+ 'Invalid quotation file':'कोटेशन फाइल अवैध आहे',
+ 'Invalid quotation record':'कोटेशन नोंद अवैध आहे',
+ 'Invalid quotation metadata':'कोटेशन तपशील अवैध आहे',
+ 'Unsupported quotation model version':'कोटेशन मॉडेलची आवृत्ती समर्थित नाही',
+ 'Missing installments':'हप्ते अपूर्ण आहेत',
+ 'Missing cash flows':'वित्तप्रवाह अपूर्ण आहेत'
+};
+Object.assign(exact,{
+ 'Invalid JSON':'JSON रचना अवैध आहे',
+ 'Browser storage quota exceeded':'ब्राउझर संग्रहाची मर्यादा संपली आहे; जागा मोकळी करा किंवा बॅकअप घ्या',
+ 'Browser storage unavailable':'ब्राउझर संग्रह उपलब्ध नाही',
+ 'Invalid item country or currency':'वस्तूचा देश किंवा चलन अवैध आहे',
+ 'Invalid charge currency':'खर्चाचे चलन अवैध आहे',
+ 'Percentage exceeds 100':'टक्केवारी १०० पेक्षा जास्त आहे',
+ 'Unsupported corridor or Incoterm':'मार्ग किंवा Incoterm समर्थित नाही',
+ 'Invalid payment method':'पेमेंट पद्धत अवैध आहे',
+ 'Confirm minimum Clauses C or agreed coverage':'किमान Clauses C किंवा मान्य विमा संरक्षण तपासा',
+ 'Confirm Clauses A or agreed coverage':'Clauses A किंवा मान्य विमा संरक्षण तपासा'
+});
+const fields={
+ 'purchased quantity':'खरेदी प्रमाण','saleable quantity':'विक्रीयोग्य प्रमाण','invoiced quantity':'बिलातील प्रमाण','allocation weight':'वाटप वजन','supplier rate':'पुरवठादार दर','description':'वर्णन',
+ 'Payment advance %':'आगाऊ पेमेंट टक्केवारी','Balance days after shipment':'शिपमेंटनंतरचे उर्वरित दिवस','Financed principal':'कर्जाची मूळ रक्कम','Annual finance rate %':'वार्षिक व्याज दर','Finance days':'वित्तपुरवठ्याचे दिवस','Profit rate':'नफा दर',
+ 'value':'मूल्य','customsFx':'सीमाशुल्क विनिमय दर','adjustment':'समायोजन','dutyRate':'शुल्क दर','taxRate':'कर दर','taxAdjustment':'कर आधार समायोजन','swsRate':'SWS दर','swsAmount':'SWS रक्कम','otherDuty':'इतर शुल्क','cessAmount':'उपकर रक्कम','dutyAmount':'शुल्क रक्कम','taxAmount':'कर रक्कम'
+};
+Object.assign(fields,{packing:'पॅकिंग',handling:'हाताळणी',inlandTransport:'देशांतर्गत वाहतूक',exportClearance:'निर्यात क्लिअरन्स',freight:'मालवाहतूक भाडे',insurance:'विमा',destinationHandling:'गंतव्य हाताळणी',localDelivery:'स्थानिक डिलिव्हरी',bankFx:'बँक / FX शुल्क',importClearance:'आयात क्लिअरन्स',unloading:'माल उतरवणे'});
+function translateLabel(label){if(fields[label])return fields[label];const amount=label.match(/^(.+) amount$/);if(amount&&fields[amount[1]])return fields[amount[1]]+' रक्कम';return label;}
+const suffixes={
+ ' invalid category':'अवैध खर्च प्रकार', ' invalid item scope':'अवैध वस्तू व्याप्ती', ' invalid payer':'खर्च भरणारा अवैध आहे',
+ ' quote inclusion not specified':'कोटेशनमध्ये समावेश निश्चित नाही', ' buyer direct payment cannot also be included in seller quote':'खरेदीदाराचा थेट खर्च विक्रेत्याच्या कोटेशनमध्ये पुन्हा समाविष्ट करू नका',
+ ' invalid basis':'खर्चाचा आधार अवैध आहे', ' per-unit charge requires a specific item':'प्रति एकक खर्चासाठी वस्तू निवडा',
+ ' N/A cannot have nonzero amount':'लागू नाही निवडल्यास रक्कम शून्य असावी', ' status missing':'स्थिती अपूर्ण आहे',
+ ' FX must be positive':'विनिमय दर शून्यापेक्षा मोठा असावा', ' invalid currency':'चलन अवैध आहे', ' invalid customs currency':'सीमाशुल्क चलन अवैध आहे',
+ ' invalid valuation currency':'मूल्यांकन चलन अवैध आहे', ' negative customs value':'सीमाशुल्क मूल्य ऋण आहे', ' valuation mode missing':'मूल्यांकन पद्धत अपूर्ण आहे',
+ ' tax base selection missing':'कर आधार निवड अपूर्ण आहे', ' negative tax base':'कर आधार ऋण आहे',
+ ' value must use whole fen':'मूल्य पूर्ण फेनमध्ये भरा', ' duty must use whole fen':'शुल्क पूर्ण फेनमध्ये भरा', ' consumption tax must use whole fen':'उपभोग कर पूर्ण फेनमध्ये भरा',
+ ' VAT/GST rate exceeds 100%':'VAT/GST दर १००% पेक्षा जास्त आहे', ' Singapore amounts must be in SGD':'सिंगापूरच्या रकमा SGD मध्ये भरा',
+ ' DDP requires independent manual customs value (quote-linked circular valuation unsupported)':'DDP साठी स्वतंत्र मॅन्युअल सीमाशुल्क मूल्य आवश्यक आहे; परस्परावलंबी मूल्यांकन समर्थित नाही',
+ ' India requires value + applicable customs duties for IGST':'भारतासाठी IGST आधारात मूल्य आणि लागू सीमाशुल्क आवश्यक आहे',
+ ' UAE VAT base must include duty':'UAE VAT आधारात लागू सीमाशुल्क समाविष्ट करा',
+ ': seller-paid outside quote, reimbursed separately at cost by buyer':'विक्रेत्याने कोटेशनबाहेर भरलेला खर्च खरेदीदाराकडून स्वतंत्रपणे परत मिळतो',
+ ': differs from indicative Incoterm allocation; confirm named point and contract':'सुचवलेल्या Incoterm वाटपापेक्षा वेगळे; ठिकाण आणि करार तपासा',
+ ': EXW seller-paid arrangement; confirm contract and named delivery point':'EXW मध्ये विक्रेता खर्च भरतो; करार आणि ठिकाण तपासा',
+ ': FCA buyer-paid export clearance; confirm contract and actual obligations':'FCA मध्ये खरेदीदार निर्यात क्लिअरन्स भरतो; करार तपासा'
+};
+const tails={
+ 'duplicate/missing ID':'ओळख क्रमांक नसलेला किंवा पुनरावृत्त आहे',
+ 'description missing':'वर्णन अपूर्ण आहे',
+ 'origin missing/invalid':'मूळ देश अपूर्ण किंवा अवैध आहे',
+ 'invalid unit':'एकक अवैध आहे',
+ 'requires invoiced ≤ saleable ≤ purchased':'बिलातील प्रमाण ≤ विक्रीयोग्य प्रमाण ≤ खरेदी प्रमाण असावे',
+ 'requires whole pieces/cartons':'नग किंवा कार्टनचे प्रमाण पूर्णांक असावे',
+ 'CEPA tariff line or origin mismatch':'CEPA टॅरिफ लाइन किंवा मूळ देश जुळत नाही',
+ 'HS6 missing':'HS6 अपूर्ण आहे',
+ 'destination tariff code missing':'गंतव्य टॅरिफ क्रमांक अपूर्ण आहे',
+ 'permit/certificate review missing':'परवाना किंवा प्रमाणपत्र तपासणी अपूर्ण आहे',
+ 'CEPA review missing':'CEPA तपासणी अपूर्ण आहे',
+ 'preference review missing':'प्राधान्य सवलत तपासणी अपूर्ण आहे',
+ 'preference tariff line or origin mismatch':'प्राधान्य सवलत टॅरिफ लाइन किंवा मूळ देश जुळत नाही'
+};
+function translateDiagnostic(message,language){
+ if(language!=='mr'||typeof message!=='string')return message;
+ if(Object.hasOwn(exact,message))return exact[message];
+ const payment=message.match(/^(Installment (\d+) (%|day)|Cash flow (\d+) amount) (missing|invalid)$/);if(payment){const label=payment[2]?'हप्ता '+payment[2]+' '+(payment[3]==='%'?'टक्केवारी':'दिवस'):'वित्तप्रवाह '+payment[4]+' रक्कम';return label+(payment[5]==='missing'?' — अपूर्ण':' — अवैध');}
+ const fx=message.match(/^(.+): commercial FX ([A-Z]{3}) → ([A-Z]{3}) (missing|invalid)$/);if(fx){let context=fx[1].replace(/^Item (\d+) supplier$/,'वस्तू $1 पुरवठादार').replace(/^Item (\d+) customs payment$/,'वस्तू $1 सीमाशुल्क पेमेंट');context=translateLabel(context);return context+': व्यावसायिक विनिमय दर '+fx[2]+' → '+fx[3]+(fx[4]==='missing'?' — अपूर्ण':' — अवैध');}
+ const currency=message.match(/^Item (\d+) customs amounts must use ([A-Z]{3})$/);if(currency)return 'वस्तू '+currency[1]+' सीमाशुल्क: रक्कम '+currency[2]+' मध्ये भरा';
+ const custom=message.match(/^Identical custom charge inputs: (.+); consolidate or distinguish the actual charge basis$/);if(custom)return 'सारखे खर्च तपशील पुनरावृत्त: '+custom[1]+'; खर्च एकत्र करा किंवा त्यांचा प्रत्यक्ष आधार वेगळा दर्शवा';
+
+ const unassigned=message.match(/^Unassigned cost: Item (\d+) (.+)$/);if(unassigned)return 'वस्तू '+unassigned[1]+' साठी न वाटलेला खर्च: '+translateLabel(unassigned[2]);
+ const item=message.match(/^Item (\d+) (.+)$/);
+ if(item&&Object.hasOwn(tails,item[2]))return 'वस्तू '+item[1]+': '+tails[item[2]];
+ if(item){const detail=item[2].match(/^customs (\w+) (evidence missing|missing|invalid|N\/A amount conflicts|cannot be N\/A)$/);if(detail){const key=fields[detail[1]]||detail[1],status={'evidence missing':'पुरावा अपूर्ण आहे','missing':'अपूर्ण आहे','invalid':'अवैध आहे','N/A amount conflicts':'लागू नाही स्थितीशी रक्कम जुळत नाही','cannot be N/A':'लागू नाही असे निवडता येत नाही'}[detail[2]];return 'वस्तू '+item[1]+' सीमाशुल्क '+key+': '+status;}}
+ for(const [suffix,text] of Object.entries(suffixes))if(message.endsWith(suffix)){const prefix=message.slice(0,-suffix.length).replace(/^Item (\d+) customs$/,'वस्तू $1 सीमाशुल्क');return translateLabel(prefix)+': '+text;}
+ const duplicated=message.match(/^(Duplicate or missing charge reference|Overlapping charge category|Identical custom charge inputs): (.+)$/);if(duplicated)return ({'Duplicate or missing charge reference':'खर्च संदर्भ अपूर्ण किंवा पुनरावृत्त','Overlapping charge category':'खर्च प्रकार पुनरावृत्त','Identical custom charge inputs':'सारखे खर्च तपशील पुनरावृत्त'}[duplicated[1]])+': '+duplicated[2];
+ const formatted=message.match(/^(.+?) (missing|invalid)$/);
+ if(formatted){let label=translateLabel(formatted[1]);const match=label.match(/^Item (\d+) (.+)$/);if(match)label='वस्तू '+match[1]+' '+(fields[match[2]]||match[2]);return label+(formatted[2]==='missing'?' — अपूर्ण':' — अवैध');}
+ const unknown=message.match(/^Unknown (.+) field: (.+)$/);if(unknown)return 'अनोळखी फील्ड: '+unknown[2];
+ const missing=message.match(/^Missing (.+) field: (.+)$/);if(missing)return 'आवश्यक फील्ड अपूर्ण: '+missing[2];
+ const numeric=message.match(/^Invalid numeric field: (.+)$/);if(numeric)return 'संख्यात्मक फील्ड अवैध: '+translateLabel(numeric[1]);
+ const negative=message.match(/^Negative value is not allowed: (.+)$/);if(negative)return 'ऋण रक्कम मान्य नाही: '+translateLabel(negative[1]);
+ const invalid=message.match(/^Invalid (.+)$/);if(invalid)return 'अवैध: '+translateLabel(invalid[1]);
+ return message;
+}
+
+return {translateDiagnostic};
+})();
+modules["registry"]=(()=>{
+// Unicode CLDR 48.2 regular region identifiers (257 entries); Unicode-3.0, see LICENSE-UNICODE.
+// Includes current territories and CLDR exceptional region codes such as XK; no pseudo/deprecated codes.
+// Source: https://github.com/unicode-org/cldr/blob/release-48-2/common/validity/region.xml
+const names=new Intl.DisplayNames(['en'],{type:'region',fallback:'none'});
+const regionData='AC~G AI AL~M AO AQ~U AW~X AZ BA~B BD~J BL~O BQ~T BV~W BY~Z CA CC~D CF~I CK~R CU~Z DE DG DJ~K DM DO DZ EA EC EE EG~H ER~T FI~K FM FO FR GA~B GD~I GL~N GP~U GW GY HK HM~N HR HT~U IC~E IL~O IQ~T JE JM JO~P KE KG~I KM~N KP KR KW KY~Z LA~C LI LK LR~V LY MA MC~H MK~Z NA NC NE~G NI NL NO~P NR NU NZ OM PA PE~H PK~N PR~T PW PY QA RE RO RS RU RW SA~E SG~O SR~T SV SX~Z TA TC~D TF~H TJ~O TR TT TV~W TZ UA UG UM US UY~Z VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW';
+const countryCodes=regionData.split(' ').flatMap(token=>{const [first,last]=token.split('~');return last?Array.from({length:last.charCodeAt(0)-first.charCodeAt(1)+1},(_,i)=>first[0]+String.fromCharCode(first.charCodeAt(1)+i)):[first];});
+// Recover old drafts that used a CLDR alias; the calculation engine still rejects these codes.
+const knownLegacyRegion=c=>typeof c==='string'&&/^[A-Z]{2}$/.test(c)&&!['ZZ','AA','EU','UN'].includes(c)&&!!names.of(c);
+const currencyCodes=typeof Intl.supportedValuesOf==='function'?Intl.supportedValuesOf('currency'):['AED','EUR','GBP','INR','USD'];
+const validCountry=c=>countryCodes.includes(c);
+const validCurrency=c=>currencyCodes.includes(c);
+const currencyDigits=c=>validCurrency(c)?new Intl.NumberFormat('en',{style:'currency',currency:c}).resolvedOptions().maximumFractionDigits:2;
+
+return {countryCodes,currencyCodes,validCountry,knownLegacyRegion,validCurrency,currencyDigits};
+})();
+modules["rules"]=(()=>{
+// Corridor registry; no tariff, tax, FX or preference rate is embedded.
+const {termRules}=modules["incoterms"];
+const corridors = {'IN-AE':{dispatch:'IN',destination:'AE',customsCurrency:'AED',terms:Object.keys(termRules),name:'India → UAE'},'AE-IN':{dispatch:'AE',destination:'IN',customsCurrency:'INR',terms:Object.keys(termRules),name:'UAE → India'}};
+const statuses=['Missing','User assumption','Verified source','Not applicable'];
+const categories=['packing','handling','inlandTransport','exportClearance','freight','insurance','destinationHandling','localDelivery','bankFx','importClearance','unloading','custom'];
+const terms=['EXW','FCA','FAS','FOB','CFR','CIF','CPT','CIP','DAP','DPU','DDP'];
+const units=['kg','tonne','piece','carton'];
+const sources=[['US Customs duty','https://www.help.cbp.gov/s/article/Article-1930?language=en_US'],['UK import VAT valuation','https://www.gov.uk/guidance/working-out-the-vat-value-using-the-customs-value-of-the-imported-goods'],['Germany import VAT law','https://www.gesetze-im-internet.de/ustg_1980/__11.html'],['Saudi import VAT guide','https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Imports-and-Exports-under-VAT-Provision.pdf'],['China customs tax calculation','https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_68923263bddd4e95b6b5d98a93987be2.html'],['Australia import GST','https://www.abf.gov.au/sdg-subsite/Pages/Value-Of-Taxable-Importation.aspx'],['Singapore Customs GST','https://www.customs.gov.sg/doing-business/valuation-duties-and-fees/goods-and-services-tax-gst/'],['ICC Incoterms 2020','https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/'],['Trade finance guide','https://www.trade.gov/report/trade-finance-guide'],['India ICEGATE duty calculator','https://www.icegate.gov.in/cdc'],['India customs compliance','https://cip.icegate.gov.in/'],['India–UAE CEPA','https://commerce.gov.in/wp-content/uploads/2022/03/Chapter-2.pdf'],['India–UAE CEPA — Ministry alternate page','https://www.commerce.gov.in/ministryofcommerce/node/4317'],['Dubai Customs tariff','https://www.dubaicustoms.gov.ae/en/CustomsInformation/Pages/IntegratedCustomsTariff.aspx'],['UAE Federal Tax Authority','https://tax.gov.ae/en/faq.aspx?keyword=Will+VAT+be+paid+on+imports%3F'],['ICEGATE','https://www.icegate.gov.in/']];
+
+return {corridors,statuses,categories,terms,units,sources};
+})();
+modules["payment"]=(()=>{
+const {D,zero}=modules["decimal"];
+const paymentMethods={advance:'100% advance',split:'Advance + balance (T/T)',tt:'T/T at agreed milestone',lcSight:'Letter of credit — sight',lcUsance:'Letter of credit — usance',dp:'Documents against payment (D/P)',da:'Documents against acceptance (D/A)',open:'Open account',consignment:'Consignment (estimated collection)',escrow:'Escrow',custom:'Custom split',milestones:'Custom multi-installment schedule'};
+function defaultPayment(){return {method:'advance',advance:'100',days:'0',finance:'none',principal:'',annual:'',financeDays:'',payer:'seller'};}
+function paymentPreset(method){return {...defaultPayment(),method,advance:method==='advance'?'100':method==='split'?'30':method==='custom'?'':'0',days:['advance','lcSight','dp','tt','split','escrow'].includes(method)?'0':'',...(method==='milestones'?{installments:[{percent:'30',day:'-10',label:'Deposit'},{percent:'40',day:'0',label:'Shipment'},{percent:'30',day:'30',label:'Balance'}]}:{})};}
+function validPaymentDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<'1900-01-01')return false;const d=new Date(s+'T00:00:00Z');return !Number.isNaN(d.valueOf())&&d.toISOString().slice(0,10)===s;}
+function dateDays(a,b){return (Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000;}
+function datePlus(date,offset){if(!date||!offset||offset.d!==1n||offset.n < -365000n||offset.n > 365000n)return null;const d=new Date(Date.parse(date+'T00:00:00Z')+Number(offset.n)*86400000);if(Number.isNaN(d.valueOf()))return null;const result=d.toISOString().slice(0,10);return validPaymentDate(result)?result:null;}
+// Financing principal is explicitly entered in reporting currency; never infer loan from payment method.
+function paymentCosts(p,dec,errors,missing){if(!p){missing.push('Payment assessment missing');return {cost:zero};} if(!Object.hasOwn(paymentMethods,p.method))errors.push('Invalid payment method');let a,days,installments=null;if(p.method==='milestones'){if(!Array.isArray(p.installments)||p.installments.length<2||p.installments.length>20){errors.push('Enter 2–20 payment installments');}else{installments=p.installments.map((row,i)=>{const percent=dec(row.percent,`Installment ${i+1} %`,missing),day=dec(row.day,`Installment ${i+1} day`,missing,{signed:true});if(day&&day.d!==1n)errors.push('Installment day must be whole');return {percent,day,label:row.label||`Installment ${i+1}`};});if(installments.every(x=>x.percent&&x.day)){const total=installments.reduce((n,x)=>n.add(x.percent),zero);if(total.cmp('100')!==0)errors.push('Installment percentages must total 100%');}else installments=null;}}else{a=dec(p.advance,'Payment advance %',missing);days=dec(p.days,'Balance days after shipment',missing);if(a&&a.cmp('100')>0)errors.push('Advance exceeds 100%');if(p.method==='advance'&&a&&a.cmp('100')!==0)errors.push('100% advance requires full advance');if(a&&days&&a.cmp('100')===0&&days.cmp(zero)!==0)errors.push('No balance remains; balance days must be zero');if(days&&days.d!==1n)errors.push('Payment days must be whole');}let cost=zero;
+ const shipmentDate=p.shipmentDate||'';if(shipmentDate&&!validPaymentDate(shipmentDate))errors.push('Invalid shipment date');
+ if(p.finance==='manual'){const principal=dec(p.principal,'Financed principal',missing),annual=dec(p.annual,'Annual finance rate %',missing),duration=dec(p.financeDays,'Finance days',missing);if(duration&&duration.d!==1n)errors.push('Finance days must be whole');if(principal&&annual&&duration)cost=principal.mul(annual).mul(duration).div('36500');}
+ else if(p.finance==='cashflow'){
+  const annual=dec(p.annual,'Annual finance rate %',missing),basis=p.dayCount;
+  if(!['ACT/365','ACT/360'].includes(basis))errors.push('Select ACT/365 or ACT/360');
+  if(!validPaymentDate(p.financeEnd))errors.push('Invalid financing end date');
+  if(!Array.isArray(p.cashFlows)||p.cashFlows.length<1||p.cashFlows.length>20)errors.push('Enter 1–20 financing cash flows');
+  else if(annual&&['ACT/365','ACT/360'].includes(basis)&&validPaymentDate(p.financeEnd)){
+   let balance=zero,previous=null;const events=p.cashFlows.map((x,i)=>({row:x,i})).sort((a,b)=>String(a.row.date).localeCompare(String(b.row.date))||a.i-b.i);
+   for(const {row,i} of events){
+    if(!validPaymentDate(row.date)||row.date>p.financeEnd){errors.push('Invalid cash-flow date or date after financing end');continue;}
+    const amount=dec(row.amount,'Cash flow '+(i+1)+' amount',missing);
+    if(!['draw','repay'].includes(row.kind)){errors.push('Invalid cash-flow type');continue;}
+    if(previous)cost=cost.add(balance.mul(annual).mul(String(dateDays(previous,row.date))).div(basis==='ACT/365'?'36500':'36000'));
+    if(amount){balance=row.kind==='draw'?balance.add(amount):balance.sub(amount);if(balance.cmp(zero)<0)errors.push('Cash-flow repayment exceeds outstanding principal');}
+    previous=row.date;
+   }
+   if(previous&&balance.cmp(zero)>=0)cost=cost.add(balance.mul(annual).mul(String(dateDays(previous,p.financeEnd))).div(basis==='ACT/365'?'36500':'36000'));
+  }
+ }else if(p.finance!=='none')missing.push('Financing assessment missing');
+ if(validPaymentDate(shipmentDate)){if(installments&&installments.some(x=>!datePlus(shipmentDate,x.day)))errors.push('Installment due date is outside supported range');else if(!installments&&days&&!datePlus(shipmentDate,days))errors.push('Balance due date is outside supported range');}
+ if(!['seller','buyer'].includes(p.payer))errors.push('Invalid finance payer');return {cost,a,days,installments,payer:p.payer,method:p.method,shipmentDate:validPaymentDate(shipmentDate)?shipmentDate:null};}
+// Distribute the rounded shipment total in whole minor units using largest remainders.
+// Ties are resolved in schedule order. These amounts are for display/invoicing;
+// the underlying quote and all cost calculations remain exact rationals.
+function paymentSchedule(p,quote,minorDigits=2){
+ if(!quote || !Number.isInteger(minorDigits) || minorDigits<0 || minorDigits>6 || quote.cmp(zero)<0)return null;
+ const scale=10n**BigInt(minorDigits), scaled=quote.n*scale;
+ const total=new D(scaled/quote.d+(2n*(scaled%quote.d)>=quote.d?1n:0n),scale);
+ let parts;
+ if(p.installments){
+  if(p.installments.reduce((n,x)=>n.add(x.percent),zero).cmp('100')!==0)return null;
+  parts=p.installments;
+ }else{
+  if(!p.a||!p.days||p.a.cmp('100')>0)return null;
+  parts=[{percent:p.a},{percent:D.of('100').sub(p.a)}];
+ }
+ const ideals=parts.map(x=>total.mul(x.percent).div('100'));
+ const floors=ideals.map(x=>x.floorMinor(minorDigits));
+ const totalMinor=total.floorMinor(minorDigits);
+ const remainder=totalMinor-floors.reduce((a,b)=>a+b,0n);
+ const order=ideals.map((x,i)=>({i,fraction:x.sub(new D(floors[i],10n**BigInt(minorDigits)))})).sort((a,b)=>b.fraction.cmp(a.fraction)||a.i-b.i);
+ for(let i=0;i<Number(remainder);i++)floors[order[i].i]++;
+ const amounts=floors.map(n=>new D(n,10n**BigInt(minorDigits)));
+ if(p.installments){
+  const rows=parts.map((x,i)=>({...x,amount:amounts[i],dueDate:datePlus(p.shipmentDate,x.day)}));
+  const advance=rows.filter(x=>x.day.cmp(zero)<0).reduce((n,x)=>n.add(x.amount),zero);
+  return {advance,balance:total.sub(advance),rows,method:p.method,finance:p.cost};
+ }
+ return {advance:amounts[0],balance:amounts[1],days:p.days,balanceDueDate:datePlus(p.shipmentDate,p.days),method:p.method,finance:p.cost};
+}
+
+return {paymentMethods,defaultPayment,paymentPreset,paymentCosts,paymentSchedule};
+})();
+modules["india-customs"]=(()=>{
+const {zero}=modules["decimal"];
+// Narrow manual ad-valorem model. A manually assessed SWS amount is required when other duties apply.
+// A partial estimate may retain the BCD-only estimate while awaiting that assessment.
+function indiaDutyLayers(c,input,cv,duty){const other=input('otherDuty'),cess=input('cessAmount');const explicit=(typeof c.swsAmount==='string'&&c.swsAmount.trim()!=='')||c.evidence?.swsAmount?.status==='Not applicable';const manual=explicit||(other&&other.cmp(zero)>0)?input('swsAmount'):null;const rate=manual!==null?null:input('swsRate');const sws=manual!==null?manual:(duty&&rate?duty.mul(rate).div('100'):null);return {sws,other,cess,addition:(sws||zero).add(other||zero)};}
+
+return {indiaDutyLayers};
+})();
+modules["singapore-customs"]=(()=>{
+// Limited Singapore import GST estimate, using user-confirmed customs value or
+// last selling price, all duties payable and GST rate. No rates are embedded.
+// Source: https://www.customs.gov.sg/doing-business/valuation-duties-and-fees/goods-and-services-tax-gst/
+function singaporeImportGst(value,duty,rate){
+ const taxBase=value&&duty?value.add(duty):null;
+ return {taxBase,tax:taxBase&&rate?taxBase.mul(rate).div('100'):null};
+}
+
+return {singaporeImportGst};
+})();
+modules["jurisdiction-customs"]=(()=>{
+const {D}=modules["decimal"];
+// Narrow, user-entered import-tax estimates. These functions do not determine
+// valuation, classification, exemptions, applicable rates or recoverability.
+// Each basis is documented against the corresponding jurisdiction's authority.
+const importProfiles={
+ IN:{currency:'INR',kind:'legacy'},AE:{currency:'AED',kind:'legacy'},
+ US:{currency:'USD',kind:'duty'},GB:{currency:'GBP',kind:'vat'},DE:{currency:'EUR',kind:'vat'},
+ SA:{currency:'SAR',kind:'vat'},CN:{currency:'CNY',kind:'vat'},AU:{currency:'AUD',kind:'gst'}
+};
+function jurisdictionTaxes(country,{value,duty,other,adjustment,rate,dutyRate}){
+ let taxBase=null,tax=null;
+ if(country==='US')return {duty:value&&dutyRate?value.mul(dutyRate).div('100'):null,taxBase:null,tax:null};
+ // UK: HMRC customs value plus import duties/levies and eligible incidental expenses.
+ if(country==='GB'&&value&&duty&&other&&adjustment)taxBase=value.add(duty).add(other).add(adjustment);
+ // Germany: UStG section 11 customs value, import/consumption taxes and applicable expenses.
+ if(country==='DE'&&value&&duty&&other&&adjustment)taxBase=value.add(duty).add(other).add(adjustment);
+ // Saudi Arabia: ZATCA declared customs value, duties and applicable incidental charges.
+ if(country==='SA'&&value&&duty&&other&&adjustment)taxBase=value.add(duty).add(other).add(adjustment);
+ // China: GACC Order 272: dutiable value plus customs duty plus import consumption tax.
+ if(country==='CN'&&value&&duty&&other)taxBase=value.add(duty).add(other);
+ // Australia: ABF VOTI includes customs value, duties, transport/insurance and WET.
+ if(country==='AU'&&value&&duty&&other&&adjustment)taxBase=value.add(duty).add(other).add(adjustment);
+ if(taxBase&&rate){const raw=taxBase.mul(rate).div('100');if(country==='CN'){const scaled=raw.n*100n;const cents=scaled/raw.d+(2n*(scaled%raw.d)>=raw.d?1n:0n);tax=new D(cents,100n);}else tax=raw;}
+ return {duty,taxBase,tax};
+}
+
+return {importProfiles,jurisdictionTaxes};
+})();
+modules["engine"]=(()=>{
+const {D,zero,sum,minorString}=modules["decimal"];
+const {corridors,categories,units,statuses}=modules["rules"];
+const {termRules,maritime,suggestedPayer}=modules["incoterms"];
+const {paymentCosts,paymentSchedule}=modules["payment"];
+const {indiaDutyLayers}=modules["india-customs"];
+const {singaporeImportGst}=modules["singapore-customs"];
+const {importProfiles,jurisdictionTaxes}=modules["jurisdiction-customs"];
+const {validCountry,validCurrency,currencyDigits}=modules["registry"];
+const present=v=>typeof v==='string'&&v.trim()!=='';
+const validEvidenceUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!!u.hostname&&!u.username&&!u.password}catch{return false}};
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'') && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0,10)===s;
+function evidenceStatus(e={},extra=false){
+  if(!statuses.includes(e.status))return 'Missing';
+  if(e.status==='Verified source'&&(!validEvidenceUrl(e.url||'')||!validDate(e.date)||!present(e.note)||!e.attested|| (extra&&(!present(e.tariffLine)||!present(e.originRule)||!present(e.proof)))))return 'Missing';
+  return e.status;
+}
+function calculate(model, {skipCap=false}={}){
+ const errors=[], sellerMissing=[], buyerMissing=[], compliance=[], warnings=[];
+ const issue=(arr,s)=>{if(!arr.includes(s))arr.push(s)};
+ const dec=(v,label,missing=errors,{positive=false,signed=false}={})=>{if(!present(v)){issue(missing,label+' missing');return null}try{const x=D.of(v);if((!signed&&x.cmp(zero)<0)||(positive&&x.cmp(zero)<=0))throw Error();return x}catch{issue(errors,label+' invalid');return null}};
+ const generic=model.customsMode==='generic', singapore=model.customsMode==='sg-gst', countryManual=model.customsMode==='country-manual', legacyCountry=countryManual&&importProfiles[model.destination]?.kind==='legacy', jurisdiction=countryManual&&!legacyCountry;
+ const routeValid=validCountry(model.dispatch)&&validCountry(model.destination)&&model.dispatch!==model.destination;
+ const rule=legacyCountry?(routeValid?{dispatch:model.dispatch,destination:model.destination,customsCurrency:importProfiles[model.destination].currency,terms:Object.keys(termRules)}:null):jurisdiction?(routeValid&&importProfiles[model.destination]?{dispatch:model.dispatch,destination:model.destination,customsCurrency:importProfiles[model.destination].currency,terms:Object.keys(termRules)}:null):singapore?(routeValid&&model.destination==='SG'?{dispatch:model.dispatch,destination:'SG',customsCurrency:'SGD',terms:Object.keys(termRules)}:null):generic?(routeValid?{dispatch:model.dispatch,destination:model.destination,terms:Object.keys(termRules)}:null):corridors[`${model.dispatch}-${model.destination}`];
+ if(jurisdiction)compliance.push('Limited jurisdiction estimate: user-confirmed valuation, payable duties and rate; exemptions, other levies and recovery require independent review');
+ if(singapore)compliance.push('Singapore GST estimate: user-confirmed value, duties and rate; exemptions and valuation require independent review');
+ if(generic)compliance.push('Generic manual customs amounts; no legal or compliance determination');
+ if(!rule||!rule.terms.includes(model.incoterm))return {unsupported:true,errors:['Unsupported corridor or Incoterm'],sellerMissing:[],buyerMissing:[],compliance:[],warnings:[]};
+ const ddp=model.incoterm==='DDP';
+ if(ddp)warnings.push('DDP estimate uses independent declared customs value; recheck valuation and tax treatment before quoting');
+ if(ddp&&!model.ddpConfirmed)compliance.push('DDP: confirm seller can legally act as importer and pay import taxes at destination');
+ if(maritime.includes(model.incoterm)&&model.mode!=='sea')errors.push('Maritime Incoterm requires sea transport');
+ const report=model.currency;if(!validCurrency(report))errors.push('Unsupported reporting currency');
+ if(!present(model.namedPlace))sellerMissing.push('Named delivery point missing');
+ if(!['road','sea','air','rail','multimodal'].includes(model.mode))sellerMissing.push('Transport mode missing');
+ const fx=(currency,missing,label)=>{if(!validCurrency(currency)){issue(errors,label+' invalid currency');return null}return currency===report?D.of('1'):dec(model.fx?.[currency],`${label}: commercial FX ${currency} → ${report}`,missing,{positive:true})};
+ const items=model.items||[];if(!items.length)errors.push('At least one item required');
+ const ids=new Set(); const lines=items.map((it,i)=>{
+  const label=`Item ${i+1}`;if(!present(it.id)||ids.has(it.id))errors.push(label+' duplicate/missing ID');ids.add(it.id);
+  if(!present(it.description))sellerMissing.push(label+' description missing');if(!validCountry(it.origin))compliance.push(label+' origin missing/invalid');
+  if(!units.includes(it.unit))errors.push(label+' invalid unit');
+  const qty=dec(it.quantity,label+' purchased quantity',sellerMissing,{positive:true}), sale=dec(it.saleable,label+' saleable quantity',sellerMissing,{positive:true}), inv=dec(it.invoiced,label+' invoiced quantity',sellerMissing,{positive:true}), weight=dec(it.weight,label+' allocation weight',sellerMissing,{positive:true});
+  if(qty&&sale&&sale.cmp(qty)>0||sale&&inv&&inv.cmp(sale)>0)errors.push(label+' requires invoiced ≤ saleable ≤ purchased');
+  if(['piece','carton'].includes(it.unit)&&[qty,sale,inv].some(q=>q&&q.d!==1n))errors.push(label+' requires whole pieces/cartons');
+  const rate=dec(it.supplierRate,label+' supplier rate',sellerMissing), rateFx=fx(it.supplierCurrency,sellerMissing,label+' supplier');
+  const purchase=qty&&rate&&rateFx?qty.mul(rate).mul(rateFx):zero;
+  const indiaUae=(model.dispatch==='IN'&&model.destination==='AE')||(model.dispatch==='AE'&&model.destination==='IN');
+  for(const [k,n] of [['hs6','HS6'],['tariff','destination tariff code'],['documents','permit/certificate review'],['cepa',indiaUae?'CEPA review':'preference review']]){
+   const e=it.evidence?.[k]||{};let st=evidenceStatus(e,k==='cepa');
+   if(k==='hs6'&&(!/^\d{6}$/.test(it.hs6||'')))st='Missing';
+   if(k==='tariff'&&(!/^\d{7,14}$/.test(it.tariff||'')))st='Missing';
+   if(st==='Missing')compliance.push(label+' '+n+' missing');
+   if(k==='cepa'&&st==='Verified source'&&(e.tariffLine!==it.tariff||it.origin!==model.dispatch)){compliance.push(label+(indiaUae?' CEPA':' preference')+' tariff line or origin mismatch');st='Missing'}
+  }
+  return {it,label,qty,sale,inv,weight,rateFx,purchase,seller:purchase,extra:zero,buyer:zero,customs:null};
+ });
+ const totalWeight=sum(lines.map(l=>l.weight||zero));
+ const refs=new Set(), seen=new Map(), covered=new Set(), charges=[],customFingerprints=new Set();
+ for(const c of model.charges||[]){
+  const ref=(c.ref||'').trim().toLowerCase(), label=c.ref||c.category||'Charge';
+  if(!ref||refs.has(ref))issue(errors,'Duplicate or missing charge reference: '+label);refs.add(ref);
+  if(!categories.includes(c.category))issue(errors,label+' invalid category');
+  const scope=c.itemId||'all';const targets=scope==='all'?lines:lines.filter(l=>l.it.id===scope);if(!targets.length)issue(errors,label+' invalid item scope');
+  const prev=seen.get(c.category)||new Set();if(c.category!=='custom'&&(prev.has(scope)||prev.has('all')||scope==='all'&&prev.size))issue(errors,'Overlapping charge category: '+c.category);prev.add(scope);seen.set(c.category,prev);
+  for(const l of targets)covered.add(c.category+':'+l.it.id);
+  if(!['seller','buyer'].includes(c.payer))issue(errors,label+' invalid payer');
+  if(typeof c.inQuote!=='boolean')issue(errors,label+' quote inclusion not specified');
+  if(c.payer==='buyer'&&c.inQuote)issue(errors,label+' buyer direct payment cannot also be included in seller quote');
+  if(!['shipment','purchased','saleable','invoiced'].includes(c.basis))issue(errors,label+' invalid basis');
+  if(c.basis!=='shipment'&&scope==='all')issue(errors,label+' per-unit charge requires a specific item');
+  const missing=c.payer==='seller'&&c.inQuote?sellerMissing:buyerMissing;
+  if(c.payer==='seller'&&!c.inQuote)warnings.push(label+': seller-paid outside quote, reimbursed separately at cost by buyer');
+  let value=zero;const st=evidenceStatus(c.evidence);
+  if(st==='Not applicable'){if(present(c.amount)){const n=dec(c.amount,label+' N/A amount');if(n&&n.cmp(zero)!==0)issue(errors,label+' N/A cannot have nonzero amount');}}
+  else {if(st==='Missing')issue(missing,label+' status missing');const amount=dec(c.amount,label+' amount',missing), f=fx(c.currency,missing,label);const l=targets[0], q=c.basis==='shipment'?D.of('1'):l?.[{purchased:'qty',saleable:'sale',invoiced:'inv'}[c.basis]];if(amount&&f&&q)value=amount.mul(f).mul(q);}
+  for(const l of targets){const v=scope==='all'?(totalWeight.cmp(zero)>0?value.mul(l.weight||zero).div(totalWeight):zero):value;if(c.payer==='seller'&&c.inQuote)l.seller=l.seller.add(v);else if(c.payer==='seller')l.extra=l.extra.add(v);else l.buyer=l.buyer.add(v);}
+  if(c.category==='custom'&&st!=='Not applicable'&&value.cmp(zero)>0){const fingerprint=[scope,c.payer,c.inQuote,c.basis,c.currency,c.amount].join('|');if(customFingerprints.has(fingerprint))issue(errors,'Identical custom charge inputs: '+label+'; consolidate or distinguish the actual charge basis');customFingerprints.add(fingerprint);}
+  const suggested=suggestedPayer(model.incoterm,c.category);if(value.cmp(zero)>0&&suggested&&(suggested!==c.payer||suggested==='seller'&&!c.inQuote))warnings.push(label+': differs from indicative Incoterm allocation; confirm named point and contract');
+  if(value.cmp(zero)>0&&model.incoterm==='EXW'&&c.payer==='seller'&&['exportClearance','inlandTransport'].includes(c.category))warnings.push(label+': EXW seller-paid arrangement; confirm contract and named delivery point');
+  if(value.cmp(zero)>0&&model.incoterm==='FCA'&&c.payer==='buyer'&&c.category==='exportClearance')warnings.push(label+': FCA buyer-paid export clearance; confirm contract and actual obligations');
+  charges.push({itemId:scope,ref:c.ref,category:c.category,payer:c.payer,inQuote:c.inQuote,value,status:st});
+ }
+ // Every standard category must be explicitly assessed for every item; absence is not zero.
+ for(const l of lines)for(const cat of categories.filter(c=>c!=='custom'))if(!covered.has(cat+':'+l.it.id)){issue(sellerMissing,'Unassigned cost: '+l.label+' '+cat);issue(buyerMissing,'Unassigned cost: '+l.label+' '+cat)}
+ if(termRules[model.incoterm].insurance){warnings.push(termRules[model.incoterm].insurance);for(const l of lines)if(!charges.some(c=>c.category==='insurance'&&(c.itemId==='all'||c.itemId===l.it.id)&&c.payer==='seller'&&c.inQuote&&c.status!=='Not applicable'&&c.status!=='Missing'&&c.value.cmp(zero)>0))issue(sellerMissing,'Required seller insurance cost/coverage needs confirmation');}
+ const payment=paymentCosts(model.payment,dec,errors,model.payment?.payer==='buyer'?buyerMissing:sellerMissing);
+ if(payment.cost.cmp(zero)>0)warnings.push('Financing calculated separately; confirm no interest duplicated in Bank/FX or custom charges');
+ if(payment.cost.cmp(zero)>0&&totalWeight.cmp(zero)>0)for(const l of lines){const v=payment.cost.mul(l.weight||zero).div(totalWeight);if(payment.payer==='seller')l.seller=l.seller.add(v);else l.buyer=l.buyer.add(v);}
+ const percent=dec(model.profit?.rate,'Profit rate',sellerMissing), mode=model.profit?.mode;
+ if(!['markup','margin'].includes(mode))errors.push('Invalid profit mode');if(mode==='margin'&&percent&&percent.cmp('100')>=0)errors.push('Margin must be below 100%');
+ const factor=percent&&!(mode==='margin'&&percent.cmp('100')>=0)?(mode==='margin'?D.of('100').div(D.of('100').sub(percent)):D.of('1').add(percent.div('100'))):null;
+ for(const l of lines){l.quote=factor?l.seller.mul(factor):null;l.breakEven=l.seller;l.landed=null;
+  const c=l.it.customs||{};const missing=ddp?sellerMissing:buyerMissing;const label=l.label+' customs';
+  function input(key,allowSigned=false){const e=c.evidence?.[key]||{};const st=evidenceStatus(e);if(st==='Missing')issue(missing,label+' '+key+' evidence missing');if(st==='Not applicable'){if(!['dutyRate','taxRate','adjustment','taxAdjustment','swsRate','swsAmount','otherDuty','cessAmount','dutyAmount','taxAmount'].includes(key)){issue(missing,label+' '+key+' cannot be N/A');return null}if(present(c[key])){const n=dec(c[key],label+' '+key+' N/A amount',errors,{signed:true});if(n&&n.cmp(zero)!==0)issue(errors,label+' '+key+' N/A amount conflicts');}return zero}return dec(c[key],label+' '+key,missing,{signed:allowSigned});}
+  if(jurisdiction){
+   const cv=input('value'),other=input('otherDuty'),isUS=model.destination==='US';
+   const dutyInput=isUS?null:input('dutyAmount'), dutyRate=isUS?input('dutyRate'):null;
+   const rate=isUS?null:input('taxRate');
+   if(rate&&rate.cmp('100')>0)issue(errors,label+' VAT/GST rate exceeds 100%');
+   if(model.destination==='CN')for(const [name,amount] of [['value',cv],['duty',dutyInput],['consumption tax',other]])if(amount&&amount.mul('100').d!==1n)issue(errors,label+' '+name+' must use whole fen');
+   const adjustment=['GB','DE','SA','AU'].includes(model.destination)?input('taxAdjustment'):zero;
+   if(c.valueCurrency!==rule.customsCurrency)issue(errors,label+' amounts must use '+rule.customsCurrency);
+   const computed=jurisdictionTaxes(model.destination,{value:cv,duty:dutyInput,other,adjustment,rate,dutyRate});
+   const known=(computed.duty||zero).add(other||zero).add(computed.tax||zero);
+   const payFx=known.cmp(zero)===0?D.of('1'):fx(rule.customsCurrency,missing,label+' payment');
+   l.customs={currency:rule.customsCurrency,value:cv,dutyRate,duty:computed.duty,taxBase:computed.taxBase,taxRate:rate,tax:computed.tax,commercialFx:payFx,sws:zero,other,cess:zero,addition:zero};
+   l.taxCost=payFx?known.mul(payFx):zero;
+   if(ddp){l.seller=l.seller.add(l.taxCost);l.breakEven=l.seller;l.quote=factor?l.seller.mul(factor):null;}
+   l.landed=l.quote?l.quote.add(l.extra).add(l.buyer).add(ddp?zero:l.taxCost):null;
+   continue;
+  }
+  if(singapore){
+   const cv=input('value'),duty=input('dutyAmount'),rate=input('taxRate');
+   if(rate&&rate.cmp('100')>0)issue(errors,label+' VAT/GST rate exceeds 100%');
+   if(c.valueCurrency!=='SGD')issue(errors,label+' Singapore amounts must be in SGD');
+   const {taxBase,tax}=singaporeImportGst(cv,duty,rate);
+   const known=(duty||zero).add(tax||zero),payFx=known.cmp(zero)===0?D.of('1'):fx('SGD',missing,label+' payment');
+   l.customs={currency:'SGD',value:cv,dutyRate:null,duty,taxBase,taxRate:rate,tax,commercialFx:payFx,sws:zero,other:zero,cess:zero,addition:zero};
+   l.taxCost=payFx?known.mul(payFx):zero;
+   if(ddp){l.seller=l.seller.add(l.taxCost);l.breakEven=l.seller;l.quote=factor?l.seller.mul(factor):null;}
+   l.landed=l.quote?l.quote.add(l.extra).add(l.buyer).add(ddp?zero:l.taxCost):null;
+   continue;
+  }
+  if(generic){
+   const duty=input('dutyAmount'),tax=input('taxAmount');
+   if(!validCurrency(c.valueCurrency))issue(errors,label+' invalid customs currency');
+   const known=(duty||zero).add(tax||zero),payFx=validCurrency(c.valueCurrency)?fx(c.valueCurrency,missing,label+' payment'):null;
+   l.customs={currency:c.valueCurrency,value:null,dutyRate:null,duty,taxBase:null,taxRate:null,tax,commercialFx:payFx,sws:zero,other:zero,cess:zero,addition:zero};
+   l.taxCost=payFx?known.mul(payFx):zero;
+   if(ddp){l.seller=l.seller.add(l.taxCost);l.breakEven=l.seller;l.quote=factor?l.seller.mul(factor):null;}
+   l.landed=l.quote?l.quote.add(l.extra).add(l.buyer).add(ddp?zero:l.taxCost):null;
+   continue;
+  }
+  let cv=null;
+  if(ddp&&c.mode!=='manual'){issue(missing,label+' DDP requires independent manual customs value (quote-linked circular valuation unsupported)');}
+  else if(c.mode==='manual'){const v=input('value'); const cf=c.valueCurrency===rule.customsCurrency?D.of('1'):input('customsFx');if(cf&&cf.cmp(zero)<=0)issue(errors,label+' FX must be positive');if(v&&cf&&cf.cmp(zero)>0)cv=v.mul(cf);if(!validCurrency(c.valueCurrency))issue(errors,label+' invalid valuation currency');}
+  else if(c.mode==='quote'){const cf=report===rule.customsCurrency?D.of('1'):input('customsFx'), adj=input('adjustment',true);if(cf&&cf.cmp(zero)<=0)issue(errors,label+' FX must be positive');if(l.quote&&cf&&cf.cmp(zero)>0&&adj)cv=l.quote.mul(cf).add(adj);if(cv&&cv.cmp(zero)<0){issue(errors,label+' negative customs value');cv=null}}
+  else issue(missing,label+' valuation mode missing');
+  const dr=input('dutyRate'), tr=input('taxRate'), ta=input('taxAdjustment',true);if(!['value','value+duty'].includes(c.taxBase))issue(missing,label+' tax base selection missing');
+  const duty=cv&&dr?cv.mul(dr).div('100'):null;
+  const layers=rule.destination==='IN'?indiaDutyLayers(c,input,cv,duty):{sws:zero,other:zero,cess:zero,addition:zero};
+  if(rule.destination==='IN'&&c.taxBase!=='value+duty')issue(missing,label+' India requires value + applicable customs duties for IGST');
+  if(rule.destination==='AE'&&c.taxBase==='value'&&duty&&duty.cmp(zero)>0&&tr&&tr.cmp(zero)>0)issue(missing,label+' UAE VAT base must include duty');
+  let taxBase=cv&&ta&&(c.taxBase==='value'||c.taxBase==='value+duty'&&duty)?cv.add(ta).add(c.taxBase==='value+duty'?duty.add(layers.addition||zero):zero):null;if(taxBase&&taxBase.cmp(zero)<0){issue(errors,label+' negative tax base');taxBase=null}const tax=taxBase&&tr?taxBase.mul(tr).div('100'):null;
+  const knownTax=(duty||zero).add(tax||zero).add(layers.sws||zero).add(layers.other||zero).add(layers.cess||zero);
+  const payFx=knownTax.cmp(zero)===0?D.of('1'):fx(rule.customsCurrency,missing,label+' payment');
+  l.customs={currency:rule.customsCurrency,value:cv,dutyRate:dr,duty,taxBase,taxRate:tr,tax,commercialFx:payFx,...layers};
+  l.taxCost=payFx?knownTax.mul(payFx):zero;
+  if(ddp){l.seller=l.seller.add(l.taxCost);l.breakEven=l.seller;l.quote=factor?l.seller.mul(factor):null;}
+  l.landed=l.quote?l.quote.add(l.extra).add(l.buyer).add(ddp?zero:l.taxCost):null;
+ }
+ const quote=factor?sum(lines.map(l=>l.quote)):null, sellerCost=sum(lines.map(l=>l.seller)), reimbursements=sum(lines.map(l=>l.extra)), buyerDirect=sum(lines.map(l=>l.buyer.add(ddp?zero:l.taxCost))), landed=quote?quote.add(reimbursements).add(buyerDirect):null;
+ const result={payment:paymentSchedule(payment,quote,currencyDigits(report)),importPayer:ddp?'seller':'buyer',errors,sellerMissing,buyerMissing,compliance,warnings,lines,charges,sellerCost,sellerOutlay:sellerCost.add(reimbursements),reimbursements,buyerDirect,quote,landed,sellerComplete:!errors.length&&!sellerMissing.length,buyerComplete:!errors.length&&!sellerMissing.length&&!buyerMissing.length,markup:factor?factor.sub('1').mul('100'):null,margin:factor?factor.sub('1').div(factor).mul('100'):null,scope:`${model.incoterm} ${model.namedPlace||'(missing named point)'}`};
+ if(!skipCap&&model.cap?.amount!==''&&model.cap?.amount!=null)result.cap=solveCap(model,result);
+ return result;
+}
+// Invert the exact cost model for one supplier line; other rates stay fixed.
+// Candidate supplier rates are integer minor units; cap uses exact (unrounded) values.
+function solveCap(model,base){
+ const c=model.cap, target=base.lines.find(l=>l.it.id===c.itemId);
+ if(!target||!['quote','landed'].includes(c.scope)||!['shipment','unit'].includes(c.basis))return {error:'Select valid cap scope, basis and supplier item'};
+ // A blank target supplier rate is the unknown we are solving for; substitute zero only for the inversion.
+ if(!present(target.it.supplierRate)){const candidate={...model,items:model.items.map(it=>it.id===c.itemId?{...it,supplierRate:'0'}:it)};return solveCap(candidate,calculate(candidate,{skipCap:true}));}
+ if(c.scope==='quote'?!base.sellerComplete:!base.buyerComplete)return {error:'Cap unavailable: relevant estimate incomplete'};
+ let cap;try{cap=D.of(c.amount);if(cap.cmp(zero)<0)throw Error()}catch{return {error:'Invalid cap amount'}}
+ if(c.basis==='unit'&&!target.inv)return {error:'Missing invoiced quantity'};
+ if(!target.rateFx||!target.qty)return {error:'Missing supplier FX or quantity'};
+ const measure=r=>c.basis==='shipment'?(c.scope==='quote'?r.quote:r.landed):(c.scope==='quote'?r.lines.find(l=>l.it.id===c.itemId).quote:r.lines.find(l=>l.it.id===c.itemId).landed).div(target.inv);
+ const digits=currencyDigits(target.it.supplierCurrency);
+ function evalAt(n){const m={...model,items:model.items.map(it=>it.id===c.itemId?{...it,supplierRate:minorString(n,digits)}:it)};const r=calculate(m,{skipCap:true});return r;}
+ // Quote-linked valuations with negative adjustments may be invalid near zero;
+ // do not silently solve an invalid domain or guess valuation floors.
+ const r0=evalAt(0n);if(c.scope==='landed'&&!r0.buyerComplete)return {error:'Cap unavailable: zero-rate valuation invalid; use a valid manual valuation or adjust inputs'};
+ if(measure(r0).cmp(cap)>0)return {error:'Infeasible even at zero supplier rate'};
+ let lo=0n,hi=1n;const max=10n**BigInt(15+digits)-1n;while(hi<max&&measure(evalAt(hi)).cmp(cap)<=0){lo=hi;hi=hi*2n>max?max:hi*2n}if(hi===max&&measure(evalAt(hi)).cmp(cap)<=0)return {error:'Cap exceeds supported numeric range'};
+ while(hi-lo>1n){const mid=(lo+hi)/2n;if(measure(evalAt(mid)).cmp(cap)<=0)lo=mid;else hi=mid;}
+ return {rate:minorString(lo,digits),currency:target.it.supplierCurrency,unit:target.it.unit,scope:c.scope,basis:c.basis,item:target.it.description,cap:c.amount,achieved:measure(evalAt(lo)),next:measure(evalAt(lo+1n)),fixedValuation:(c.scope==='landed'||model.incoterm==='DDP')&&base.lines.some(l=>l.it.customs?.mode==='manual')};
+}
+
+return {evidenceStatus,calculate};
+})();
+modules["examples"]=(()=>{
+const {defaultPayment}=modules["payment"];
+const {applyTemplate}=modules["incoterms"];
+const {categories}=modules["rules"];
+const A=()=>({status:'User assumption',note:'Fictional demonstration only'});
+const NA=()=>({status:'Not applicable',note:'Explicit demo assumption; no charge in this scenario'});
+const M=()=>({status:'Missing'});
+function blankItem(id='item-1',dispatch='IN',destination='AE') {return {id,description:'',origin:dispatch,hs6:'',tariff:'',unit:'kg',quantity:'',saleable:'',invoiced:'',weight:'1',supplierRate:'',supplierCurrency:'INR',evidence:{hs6:M(),tariff:M(),documents:M(),cepa:M()},customs:{mode:'manual',value:'',valueCurrency:destination==='IN'?'INR':'AED',customsFx:'',adjustment:'',dutyRate:'',taxRate:'',taxBase:'',taxAdjustment:'',swsRate:'',swsAmount:'',otherDuty:'',cessAmount:'',evidence:{value:M(),customsFx:M(),adjustment:M(),dutyRate:M(),taxRate:M(),taxAdjustment:M(),swsRate:M(),swsAmount:M(),otherDuty:M(),cessAmount:M()}}};}
+function blankCharge(category='custom',ref=category){return {ref,category,itemId:'all',payer:['freight','insurance','destinationHandling','localDelivery','importClearance','unloading'].includes(category)?'buyer':'seller',inQuote:!['freight','insurance','destinationHandling','localDelivery','importClearance','unloading'].includes(category),basis:'shipment',currency:'INR',amount:'',evidence:M()};}
+function blankModel(){return applyTemplate({schemaVersion:3,payment:{...defaultPayment(),method:'custom',advance:'',days:'',finance:'unknown'},dispatch:'IN',destination:'AE',incoterm:'FCA',namedPlace:'',mode:'sea',currency:'INR',fx:{AED:'',USD:'',EUR:'',GBP:'',INR:''},profit:{mode:'markup',rate:''},cap:{scope:'quote',basis:'unit',itemId:'item-1',amount:''},items:[blankItem()],charges:categories.filter(c=>c!=='custom').map(c=>blankCharge(c)),demo:false});}
+function example(name='machine'){
+ const m=blankModel();m.demo=true;m.payment=defaultPayment();m.namedPlace='Fictional carrier terminal, Mumbai, India';m.fx.AED='23';m.fx.USD='84';m.profit.rate='10';m.items[0]={...blankItem(),description:'Fictional machined steel brackets',unit:'piece',quantity:'100',saleable:'100',invoiced:'100',supplierRate:'800',customs:{...blankItem().customs,mode:'quote',customsFx:'0.043',adjustment:'400',dutyRate:'4',taxRate:'6',taxBase:'value+duty',taxAdjustment:'0',evidence:{customsFx:A(),adjustment:A(),dutyRate:A(),taxRate:A(),taxAdjustment:A()}}};
+ m.charges=m.charges.map(c=>({...c,evidence:NA(),amount:''}));
+ const set=(category,amount,currency='INR',payer='seller',inQuote=payer==='seller')=>{const c=m.charges.find(c=>c.category===category);Object.assign(c,{amount,currency,payer,inQuote,evidence:A()});};
+ if(name==='machine') {set('packing','4000');set('handling','1000');set('inlandTransport','3000');set('exportClearance','2000');set('freight','300','USD','buyer');set('insurance','30','AED','buyer');set('destinationHandling','100','AED','buyer');set('localDelivery','120','AED','buyer');set('bankFx','500');m.cap.amount='1100';}
+ else if(name==='textile'){Object.assign(m.items[0],{description:'Fictional woven fabric rolls, measured by weight',unit:'kg',quantity:'1000',saleable:'980',invoiced:'980',supplierRate:'150'});m.incoterm='EXW';m.namedPlace='Fictional textile warehouse, Surat, India';set('packing','3000');set('handling','1000','INR','buyer');set('inlandTransport','5000','INR','buyer');set('exportClearance','2000','INR','buyer');set('freight','400','USD','buyer');set('insurance','50','AED','buyer');set('destinationHandling','200','AED','buyer');set('localDelivery','150','AED','buyer');m.cap.amount='180';}
+ else if(name==='agri'){Object.assign(m.items[0],{description:'Fictional agricultural produce',unit:'kg',quantity:'5000',saleable:'4750',invoiced:'4750',supplierRate:'20'});set('packing','12000');set('handling','3000');set('inlandTransport','8000');set('exportClearance','2000');set('freight','400','USD','buyer');set('insurance','50','AED','buyer');set('destinationHandling','100','AED','buyer');set('localDelivery','200','AED','buyer');m.cap.amount='30';}
+ else if(name==='reverse'){return reverseExample();}
+ else throw Error('Unknown example');
+ return m;
+}
+
+function reverseExample(){const m=example('machine');m.dispatch='AE';m.destination='IN';m.namedPlace='Fictional carrier terminal, Dubai, UAE';m.items[0].origin='AE';m.items[0].description='Fictional electronic enclosures';m.items[0].supplierCurrency='AED';m.items[0].supplierRate='35';const c=m.items[0].customs;Object.assign(c,{mode:'manual',value:'100000',valueCurrency:'INR',customsFx:'',adjustment:'',dutyRate:'10',swsRate:'10',otherDuty:'0',taxRate:'18',taxBase:'value+duty',taxAdjustment:'0',cessAmount:'0'});c.evidence=Object.fromEntries(['value','dutyRate','swsRate','otherDuty','taxRate','taxAdjustment','cessAmount'].map(k=>[k,A()]));c.evidence.customsFx=M();c.evidence.adjustment=M();m.cap.amount='';return m;}
+
+return {blankItem,blankCharge,blankModel,example,reverseExample};
+})();
+modules["quotes"]=(()=>{
+const {validCurrency,validCountry,knownLegacyRegion,currencyDigits}=modules["registry"];
+const {terms,units,categories,statuses}=modules["rules"];
+const {paymentMethods}=modules["payment"];
+// Local-only quote storage. Imports are parsed as untrusted data and reconstructed
+// from a strict schema before they can reach the editor or calculation engine.
+const STORE_KEY='bbxnexus.quotes';
+const MAX_BYTES=1024*1024, MAX_QUOTES=100;
+const numberPattern=/^[+-]?\d{1,15}(?:\.\d{1,10})?$/;
+const numericKeys=new Set(['quantity','saleable','invoiced','weight','supplierRate','value','customsFx','adjustment','dutyRate','taxRate','taxAdjustment','swsRate','swsAmount','otherDuty','cessAmount','amount','rate','advance','days','principal','annual','financeDays','percent','day','dutyAmount','taxAmount']);
+const evidenceKeys=['status','url','date','note','attested','tariffLine','originRule','proof'];
+const specs={
+ root:['schemaVersion','payment','dispatch','destination','incoterm','namedPlace','mode','currency','fx','profit','cap','items','charges','demo','ddpConfirmed','customsMode'],
+ payment:['method','advance','days','finance','principal','annual','financeDays','payer','installments','shipmentDate','dayCount','financeEnd','cashFlows'],
+ item:['id','description','origin','hs6','tariff','unit','quantity','saleable','invoiced','weight','supplierRate','supplierCurrency','evidence','customs'],
+ itemEvidence:['hs6','tariff','documents','cepa'],
+ customs:['mode','value','valueCurrency','customsFx','adjustment','dutyRate','taxRate','taxBase','taxAdjustment','swsRate','swsAmount','otherDuty','cessAmount','dutyAmount','taxAmount','evidence'],
+ customsEvidence:['value','customsFx','adjustment','dutyRate','taxRate','taxAdjustment','swsRate','swsAmount','otherDuty','cessAmount','dutyAmount','taxAmount'],
+ charge:['ref','category','itemId','payer','inQuote','basis','currency','amount','evidence'],
+ evidence:evidenceKeys, fx:['AED','USD','EUR','GBP','INR'], profit:['mode','rate'],cap:['scope','basis','itemId','amount'], installment:['percent','day','label'], cashFlow:['date','kind','amount']
+};
+const child={root:{payment:'payment',fx:'fx',profit:'profit',cap:'cap',items:'item[]',charges:'charge[]'},item:{evidence:'itemEvidence',customs:'customs'},itemEvidence:{hs6:'evidence',tariff:'evidence',documents:'evidence',cepa:'evidence'},customs:{evidence:'customsEvidence'},charge:{evidence:'evidence'},payment:{installments:'installment[]',cashFlows:'cashFlow[]'}};
+for(const k of specs.customsEvidence)(child.customsEvidence??={})[k]='evidence';
+const optional={root:new Set(['ddpConfirmed','customsMode']),customs:new Set(['dutyAmount','taxAmount','swsAmount']),payment:new Set(['installments','shipmentDate','dayCount','financeEnd','cashFlows']),evidence:new Set(evidenceKeys.filter(k=>k!=='status')),customsEvidence:new Set(specs.customsEvidence)};
+function object(value,type){
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.getPrototypeOf(value)!==Object.prototype)throw Error('Invalid '+type+' structure');
+ const keys=type==='fx'?Object.keys(value):specs[type];for(const k of Object.keys(value))if(type==='fx'?!validCurrency(k):!keys.includes(k))throw Error('Unknown '+type+' field: '+k);
+ const out={};
+ for(const k of keys){
+  if(!Object.hasOwn(value,k)){if(optional[type]?.has(k))continue;throw Error('Missing '+type+' field: '+k)}
+  const v=value[k], sub=child[type]?.[k];
+  if(sub){if(sub.endsWith('[]')){const max=sub==='item[]'?50:sub==='charge[]'?200:20;if(!Array.isArray(v)||v.length>max||(sub==='item[]'&&v.length===0))throw Error('Invalid '+k+' list');out[k]=v.map(x=>object(x,sub.slice(0,-2)));}else out[k]=object(v,sub);continue;}
+  if(k==='schemaVersion'){if(![2,3].includes(v))throw Error('Unsupported quotation model version');out[k]=3;continue;}
+  if(['demo','ddpConfirmed','inQuote','attested'].includes(k)){if(typeof v!=='boolean')throw Error('Invalid '+k);out[k]=v;continue;}
+  if(typeof v!=='string'||v.length>(k==='note'?4000:500))throw Error('Invalid '+k);
+  if((numericKeys.has(k)||type==='fx')&&v!==''){if(!numberPattern.test(v))throw Error('Invalid numeric field: '+k);if(v.startsWith('-')&&!['adjustment','taxAdjustment','day'].includes(k))throw Error('Negative value is not allowed: '+k);if(['percent','advance'].includes(k)&&Number(v)>100)throw Error('Percentage exceeds 100');}
+  out[k]=v;
+ }
+ if(type==='customsEvidence')for(const key of specs.customsEvidence)if(!out[key])out[key]={status:'Missing'};
+ return out;
+}
+function validateQuoteModel(value){
+ const m=object(value,'root');
+ const one=(v,allowed,label)=>{if(!allowed.includes(v))throw Error('Invalid '+label)};
+ const ev=e=>one(e.status,statuses,'evidence status');
+ if(!(validCountry(m.dispatch)||knownLegacyRegion(m.dispatch))||(m.destination!==''&&!(validCountry(m.destination)||knownLegacyRegion(m.destination)))||!validCurrency(m.currency))throw Error('Invalid country or currency');
+ one(m.customsMode||'country',['country','generic','sg-gst','country-manual'],'customs mode');one(m.incoterm,terms,'Incoterm');one(m.mode,['road','sea','air','rail','multimodal'],'transport mode');
+ one(m.profit.mode,['markup','margin'],'profit method');one(m.cap.scope,['quote','landed'],'cap scope');one(m.cap.basis,['shipment','unit'],'cap basis');
+ one(m.payment.method,Object.keys(paymentMethods),'payment method');one(m.payment.finance,['none','manual','unknown','cashflow'],'financing');one(m.payment.payer,['seller','buyer'],'finance payer');
+ for(const flow of m.payment.cashFlows||[])one(flow.kind,['draw','repay'],'cash flow type');
+ if(m.payment.finance==='cashflow'&&!Array.isArray(m.payment.cashFlows))throw Error('Missing cash flows');
+ if(m.payment.method==='milestones'&&!Array.isArray(m.payment.installments))throw Error('Missing installments');
+ for(const it of m.items){if((it.origin&&!(validCountry(it.origin)||knownLegacyRegion(it.origin)))||!validCurrency(it.supplierCurrency)||!validCurrency(it.customs.valueCurrency))throw Error('Invalid item country or currency');one(it.unit,units,'unit');one(it.customs.mode,['manual','quote'],'customs valuation');one(it.customs.taxBase,['','value','value+duty'],'tax base');for(const e of Object.values(it.evidence))ev(e);for(const e of Object.values(it.customs.evidence))ev(e);}
+ for(const c of m.charges){one(c.category,categories,'charge category');one(c.payer,['seller','buyer'],'charge payer');one(c.basis,['shipment','purchased','saleable','invoiced'],'charge basis');if(!validCurrency(c.currency))throw Error('Invalid charge currency');ev(c.evidence);}
+ return m;
+}
+function checkName(name){if(typeof name!=='string'||!name.trim()||name.length>120)throw Error('Quotation name must contain 1–120 characters');return name.trim();}
+function checkRecord(x){if(!x||typeof x!=='object'||Array.isArray(x)||Object.getPrototypeOf(x)!==Object.prototype||Object.keys(x).some(k=>!['id','name','updatedAt','model'].includes(k)))throw Error('Invalid quotation record');if(typeof x.id!=='string'||!/^[a-zA-Z0-9-]{1,80}$/.test(x.id)||typeof x.updatedAt!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x.updatedAt))throw Error('Invalid quotation metadata');return {id:x.id,name:checkName(x.name),updatedAt:x.updatedAt,model:validateQuoteModel(x.model)};}
+function parseStore(text){
+ if(typeof text!=='string'||new TextEncoder().encode(text).length>MAX_BYTES)throw Error('File or storage exceeds 1 MB');
+ let data;try{data=JSON.parse(text)}catch{throw Error('Invalid JSON')}if(!data||typeof data!=='object'||Array.isArray(data)||Object.getPrototypeOf(data)!==Object.prototype)throw Error('Invalid quotation file');
+ if(Object.keys(data).some(k=>!['schemaVersion','quotes'].includes(k))||![0,1].includes(data.schemaVersion)||!Array.isArray(data.quotes)||data.quotes.length>MAX_QUOTES)throw Error('Unsupported quotation file version or size');
+ // v0 and v1 use the same record shape; v1 explicitly versions the container.
+ const quotes=data.quotes.map(checkRecord);if(new Set(quotes.map(q=>q.id)).size!==quotes.length)throw Error('Duplicate quotation IDs');return {schemaVersion:1,quotes};
+}
+function readQuotes(storage){const text=storage.getItem(STORE_KEY);return text===null?{schemaVersion:1,quotes:[]}:parseStore(text);}
+function clearQuotes(storage){storage.removeItem(STORE_KEY);}
+function writeQuotes(storage,store){const text=JSON.stringify(store);const clean=parseStore(text);storage.setItem(STORE_KEY,JSON.stringify(clean));return clean;}
+function newQuote(name,model,id,updatedAt){return checkRecord({id,name,updatedAt,model});}
+function csvCell(value){let text=String(value??'');if(/^[\s\u0000-\u001f]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
+function quoteCsv(model,result=null){
+ const rows=[['Category','Reference','Payer','Currency','Amount','Basis','Status']];
+ rows.push(['Shipment route',model.dispatch+' → '+model.destination,'','','','','User input']);
+ rows.push(['Incoterm / named point',model.namedPlace,'','','',model.incoterm,'User input']);
+ rows.push(['Customs mode',model.customsMode||'country','','','','','User assumption']);
+ for(const item of model.items){
+  rows.push(['Purchased quantity',item.description,'seller','',item.quantity,item.unit,'User input']);
+  rows.push(['Saleable quantity',item.description,'seller','',item.saleable,item.unit,'User input']);
+  rows.push(['Invoiced quantity',item.description,'seller','',item.invoiced,item.unit,'User input']);
+  rows.push(['Supplier rate',item.description,'seller',item.supplierCurrency,item.supplierRate,'per purchased '+item.unit,'User input']);
+ }
+ for(const c of model.charges)rows.push([c.category,c.ref,c.payer,c.currency,c.amount,c.basis,c.evidence.status]);
+ if(!result||result.unsupported||result.errors.length){rows.push(['Calculation status','Inputs only; no valid current calculation','','','','','Incomplete or invalid']);}
+ else{
+  const completeStatus=result.compliance.length?'Cost calculated; compliance review incomplete':'Calculated from stated assumptions';
+  const sellerStatus=result.sellerComplete?completeStatus:'Partial: seller inputs missing';
+  const buyerStatus=result.buyerComplete?completeStatus:'Partial: buyer inputs missing';
+  const fmt=(v,c)=>v==null?'':v.format(currencyDigits(c));
+  rows.push(['Seller break-even','Shipment','seller',model.currency,fmt(result.sellerCost,model.currency),'shipment',sellerStatus]);
+  rows.push(['Seller quotation','Shipment','seller',model.currency,fmt(result.quote,model.currency),'shipment',sellerStatus]);
+  rows.push(['Seller profit','Shipment','seller',model.currency,fmt(result.quote?result.quote.sub(result.sellerCost):null,model.currency),'shipment',sellerStatus]);
+  rows.push(['Buyer landed cost','Shipment','buyer',model.currency,fmt(result.landed,model.currency),'shipment',buyerStatus]);
+  if(result.payment){const p=result.payment;if(p.rows){for(const row of p.rows)rows.push(['Payment installment',row.label,'buyer → seller',model.currency,fmt(row.amount,model.currency),row.dueDate||('day '+row.day.format(0)),'Schedule only']);}else{rows.push(['Payment advance','Advance','buyer → seller',model.currency,fmt(p.advance,model.currency),'agreed milestone','Schedule only']);rows.push(['Payment balance','Balance','buyer → seller',model.currency,fmt(p.balance,model.currency),p.balanceDueDate||('day '+p.days.format(0)),'Schedule only']);}}
+  for(const line of result.lines){const c=line.customs;const india=model.destination==='IN'&&model.customsMode!=='generic';const hasOther=india||(model.customsMode==='country-manual'&&['US','GB','DE','SA','CN','AU'].includes(model.destination));rows.push(['Customs value',line.it.description,result.importPayer,c.currency,fmt(c.value,c.currency),'shipment',buyerStatus]);rows.push(['Customs duty',line.it.description,result.importPayer,c.currency,fmt(c.duty,c.currency),'shipment',buyerStatus]);if(hasOther)rows.push(['Other customs duties',line.it.description,result.importPayer,c.currency,fmt(c.other,c.currency),'shipment',buyerStatus]);if(india){rows.push(['SWS',line.it.description,result.importPayer,c.currency,fmt(c.sws,c.currency),'shipment',buyerStatus]);rows.push(['Additional cess',line.it.description,result.importPayer,c.currency,fmt(c.cess,c.currency),'shipment',buyerStatus]);}rows.push(['Import tax',line.it.description,result.importPayer,c.currency,fmt(c.tax,c.currency),'shipment',buyerStatus]);rows.push(['Total customs payable',line.it.description,result.importPayer,model.currency,fmt(line.taxCost,model.currency),'shipment',buyerStatus]);}
+ }
+ if(result){for(const [label,items] of [['Input error',result.errors],['Missing seller input',result.sellerMissing],['Missing buyer input',result.buyerMissing],['Compliance gap',result.compliance],['Warning',result.warnings]])for(const message of items||[])rows.push([label,message,'','','','','Review required']);}
+ return rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+
+return {validateQuoteModel,parseStore,readQuotes,clearQuotes,writeQuotes,newQuote,csvCell,quoteCsv};
+})();
+modules["item-csv"]=(()=>{
+const {blankModel,blankItem}=modules["examples"];
+const {validateQuoteModel}=modules["quotes"];
+const {validCountry,validCurrency}=modules["registry"];
+const {units}=modules["rules"];
+// Strict item-list interchange, not the cost-sheet report or a complete backup.
+function importItemCsv(text){
+ if(typeof text!=='string'||new TextEncoder().encode(text).length>1024*1024)throw Error('CSV file exceeds 1 MB');
+ if(text.includes('\uFFFD'))throw Error('Invalid CSV UTF-8');text=text.replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false,closed=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else{quoted=false;closed=true;}}else{if(/[\x00-\x1f\x7f]/.test(c))throw Error('CSV control character is not allowed');cell+=c;if(cell.length>500)throw Error('CSV cell too long');}continue;}
+  if(closed&&c!==','&&c!=='\r'&&c!=='\n')throw Error('Invalid CSV quoting');
+  if(c==='"'){if(cell||closed)throw Error('Invalid CSV quoting');quoted=true;continue;}
+  if(c===','||c==='\r'||c==='\n'){row.push(cell);cell='';closed=false;if(c!==','){if(c==='\r'){if(text[i+1]!=='\n')throw Error('Invalid CSV line ending');i++;}rows.push(row);row=[];if(rows.length>51)throw Error('CSV has too many rows');}continue;}
+  if(/[\x00-\x1f\x7f]/.test(c))throw Error('CSV control character is not allowed');cell+=c;if(cell.length>500)throw Error('CSV cell too long');
+ }
+ if(quoted)throw Error('Invalid CSV quoting');if(row.length||cell||closed){row.push(cell);rows.push(row);}
+ const header=['dispatch','destination','reportingCurrency','description','origin','unit','quantity','saleable','invoiced','supplierRate','supplierCurrency'];
+ if(rows.length<2||rows.length>51||rows[0].length!==header.length||rows[0].some((v,i)=>v!==header[i]))throw Error('Invalid CSV item header or row count');
+ const model=blankModel();const [dispatch,destination,currency]=rows[1];if(!validCountry(dispatch)||!validCountry(destination)||dispatch===destination||!validCurrency(currency))throw Error('Invalid CSV route or currency');model.dispatch=dispatch;model.destination=destination;model.currency=currency;model.customsMode='generic';model.items=[];model.cap.itemId='item-1';
+ for(const [index,r] of rows.slice(1).entries()){
+  if(r.length!==header.length||r[0]!==dispatch||r[1]!==destination||r[2]!==currency)throw Error('CSV rows must use the same route and currency');
+  const [, , ,description,origin,unit,quantity,saleable,invoiced,supplierRate,supplierCurrency]=r;
+  if(!description.trim()||/^[\s]*[=+\-@]/.test(description)||!validCountry(origin)||!units.includes(unit)||!validCurrency(supplierCurrency))throw Error('Invalid CSV item');
+  const it=blankItem('item-'+(index+1),dispatch,destination);Object.assign(it,{description,origin,unit,quantity,saleable,invoiced,supplierRate,supplierCurrency});it.customs.valueCurrency=currency;model.items.push(it);
+ }
+ return validateQuoteModel(model);
+}
+
+return {importItemCsv};
+})();
+modules["ui"]=(()=>{
+const {termRules,applyTemplate}=modules["incoterms"];
+const {paymentMethods,paymentPreset}=modules["payment"];
+const {calculate,evidenceStatus}=modules["engine"];
+const {blankModel,blankItem,blankCharge,example}=modules["examples"];
+const {categories,terms,units,statuses,sources}=modules["rules"];
+const {parseStore,readQuotes,clearQuotes,writeQuotes,newQuote,quoteCsv}=modules["quotes"];
+const {countryCodes,currencyCodes,currencyDigits}=modules["registry"];
+const {importProfiles}=modules["jurisdiction-customs"];
+const {translateDiagnostic}=modules["i18n"];
+const {importItemCsv}=modules["item-csv"];
+const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
+const currencies=currencyCodes;
+const countryOptions=()=>{const regions=new Intl.DisplayNames([lang==='mr'?'mr':'en'],{type:'region'});return countryCodes.map(code=>[code,regions.of(code)+' ('+code+')']);};
+let lang='en',model=example(),last=null,uid=1,dirty=false,unsaved=false,advanced=false;
+const customsCurrency=()=>model.customsMode==='country-manual'?(importProfiles[model.destination]?.currency||''):model.customsMode==='sg-gst'?'SGD':model.destination==='IN'?'INR':'AED';
+function resetItemCustoms(it){const currency=it.customs.valueCurrency;const fresh=blankItem(it.id,model.dispatch,model.destination).customs;fresh.valueCurrency=currency;for(const key of Object.keys(it.customs))delete it.customs[key];Object.assign(it.customs,fresh);}
+function resetGenericInputs(){model.ddpConfirmed=false;model.namedPlace='';model.cap.amount='';for(const c of model.charges){c.amount='';c.evidence={status:'Missing'};}for(const it of model.items){resetItemCustoms(it);it.customs.dutyAmount='';it.customs.taxAmount='';it.customs.evidence.dutyAmount={status:'Missing'};it.customs.evidence.taxAmount={status:'Missing'};if(model.customsMode==='sg-gst'){it.customs.value='';it.customs.taxRate='';it.customs.evidence.value={status:'Missing'};it.customs.evidence.taxRate={status:'Missing'};model.fx.SGD='';}it.tariff='';it.evidence.tariff={status:'Missing'};it.evidence.cepa={status:'Missing'};it.evidence.documents={status:'Missing'};}}
+function resetJurisdictionInputs(){resetGenericInputs();model.ddpConfirmed=false;const code=importProfiles[model.destination]?.currency;for(const it of model.items){const c=it.customs;c.mode='manual';if(code)c.valueCurrency=code;c.taxBase='value+duty';for(const k of ['value','dutyAmount','dutyRate','swsAmount','otherDuty','taxAdjustment','taxRate']){c[k]='';c.evidence[k]={status:'Missing'};}}if(code)model.fx[code]='';}
+function switchCorridor(){model.destination=model.dispatch==='IN'?'AE':'IN';model.namedPlace='';model.ddpConfirmed=false;model.cap.amount='';for(const c of model.charges){c.amount='';c.evidence={status:'Missing'};}for(const it of model.items){const fresh=blankItem(it.id,model.dispatch,model.destination);it.customs=fresh.customs;it.tariff='';it.evidence.tariff=fresh.evidence.tariff;it.evidence.cepa=fresh.evidence.cepa;it.evidence.documents=fresh.evidence.documents;}}
+// User-provided text is displayed without translation.
+const mr={version:'v1.0.0-beta.1 · फक्त स्थानिक',corridor:'जागतिक आयात–निर्यात खर्च गणना',headline:'कोटेशनपूर्वी खर्च समजून घ्या.',intro:'प्रत्येक वस्तूचा निर्यात खर्च, खरेदीदाराची मर्यादा आणि सीमाशुल्क गृहीतके तपासा. खाते किंवा लाइव्ह दर नाहीत.',load:'काल्पनिक उदाहरण निवडा',machine:'मशीन पार्ट्स',textile:'कापड',agri:'कृषी माल',blank:'रिकामा अंदाज',loadButton:'उदाहरण उघडा',calculate:'अंदाज मोजा',print:'प्रिंट / PDF जतन',sources:'अधिकृत संदर्भ नोंद',sourceIntro:'संदर्भ लिंक फक्त मार्गदर्शनासाठी. लागू दर, मूळ देशाचे पुरावे, मूल्यांकन, कर आणि परवाने स्वतः पडताळा. स्रोत लेबल ही वापरकर्त्याची साक्ष आहे, अॅपची स्वतंत्र पडताळणी नाही.',footer:'BBXNexus EXIM Calc · फक्त मॅन्युअल अंदाज · विश्लेषण किंवा स्वयंचलित नेटवर्क नाही; जतन केलेली कोटेशन्स या ब्राउझरमध्ये राहतात.',
+'Shipment':'मालवाहतूक','Dispatch country':'पाठवणारा देश','Destination country':'गंतव्य देश','Incoterm':'इन्कोटर्म','Named delivery point':'करारातील डिलिव्हरी ठिकाण','Transport mode':'वाहतूक प्रकार','Reporting currency':'हिशोबाचे चलन','Commercial FX':'व्यावसायिक विनिमय दर','Reporting currency per 1 foreign unit; blank is unknown.':'एका परकीय चलन एककामागे हिशोबाचे चलन; रिकामे म्हणजे अज्ञात.','Items':'वस्तू','Add item':'वस्तू जोडा','Remove':'काढा','Description':'वर्णन','Origin country / region (two-letter code)':'मूळ देश / प्रदेश (दोन अक्षरी कोड)','HS6 (optional)':'HS6 (ऐच्छिक)','Destination tariff code':'गंतव्य टॅरिफ कोड','Unit':'एकक','Purchased quantity':'खरेदी प्रमाण','Saleable quantity':'विक्रीयोग्य प्रमाण','Invoiced quantity':'बिलातील प्रमाण','Shared-cost allocation weight':'सामायिक खर्च वाटप वजन','Supplier / production rate':'पुरवठादार / उत्पादन प्रति एकक दर','Supplier currency':'पुरवठादार चलन','Classification & document evidence':'वर्गीकरण आणि कागदपत्र पुरावे','HS6 evidence':'HS6 पुरावा','Tariff evidence':'टॅरिफ पुरावा','Permit / certificate review':'परवाने / प्रमाणपत्र तपासणी','CEPA review (no automatic discount)':'CEPA तपासणी (स्वयंचलित सवलत नाही)','Status':'स्थिती','Source URL':'स्रोत URL','Applicable date':'लागू तारीख','Evidence / notes':'पुरावा / नोंद','I checked the cited source and evidence':'मी स्रोत आणि पुरावा तपासला','Tariff line':'टॅरिफ लाइन','Origin rule':'मूळ देश नियम','Origin proof reference':'मूळ देश पुरावा संदर्भ','Customs valuation & taxes (buyer, outside quote)':'सीमाशुल्क मूल्य आणि कर (खरेदीदार, कोटेशनबाहेर)','Valuation mode':'मूल्यांकन पद्धत','Manual declared value':'मॅन्युअल घोषित मूल्य','Declared value currency':'घोषित मूल्य चलन','Customs FX (AED per 1 input currency)':'सीमाशुल्क FX (एका इनपुट चलनामागे AED)','Quote adjustment (AED)':'कोटेशन मूल्य समायोजन (AED)','Duty rate (%)':'सीमाशुल्क दर (%)','Import tax rate (%)':'आयात कर दर (%)','Tax base selection':'कर आधार निवड','Tax base adjustment (AED)':'कर आधार समायोजन (AED)','Cost sheet':'खर्च पत्रक','Add charge':'खर्च जोडा','Charge reference':'खर्च संदर्भ','Category':'प्रकार','Item scope':'वस्तू व्याप्ती','Payer':'खर्च भरणारा','Included in seller quote':'विक्रेत्याच्या कोटेशनमध्ये समाविष्ट','Basis':'आधार','Currency':'चलन','Amount / rate':'रक्कम / दर','Profit and buyer ceiling':'नफा आणि खरेदीदार मर्यादा','Profit method':'नफा पद्धत','Profit rate (%)':'नफा दर (%)','Cap scope':'कमाल मर्यादेची व्याप्ती','Cap basis':'मर्यादा आधार','Supplier item to solve':'दर शोधायची वस्तू','Buyer cap (reporting currency; optional)':'खरेदीदार मर्यादा (हिशोबाचे चलन; ऐच्छिक)','Estimate results':'अंदाज निकाल','Seller break-even':'विक्रेत्याचा ना नफा ना तोटा दर','Target export quote':'लक्ष्य निर्यात कोटेशन','Buyer landed-cost estimate':'खरेदीदाराचा एकूण पोहोच खर्च','Maximum supplier rate':'कमाल पुरवठादार दर','Seller total outlay':'विक्रेत्याचा एकूण खर्च','Separate reimbursements':'वेगळे खर्च परतफेड','Buyer direct costs (incl. duty/tax)':'खरेदीदाराचा थेट खर्च (शुल्क/करासह)','Partial estimate':'अपूर्ण अंदाज','Cost estimate · compliance incomplete':'खर्च अंदाज · अनुपालन अपूर्ण','Cost estimate · manual inputs':'खर्च अंदाज · मॅन्युअल इनपुट','Unsupported corridor or Incoterm':'असमर्थित मार्ग किंवा इन्कोटर्म','Input errors':'इनपुट त्रुटी','Missing seller inputs':'विक्रेता इनपुट अपूर्ण','Missing buyer inputs':'खरेदीदार इनपुट अपूर्ण','Compliance gaps':'अनुपालन अपूर्ण','Warnings':'सूचना','Per invoiced unit':'प्रति बिल एकक','Per saleable unit':'प्रति विक्रीयोग्य एकक','Customs value':'सीमाशुल्क मूल्य','Duty':'सीमाशुल्क','Tax base':'कर आधार','Import tax':'आयात कर','Commercial payment FX':'व्यावसायिक पेमेंट FX','Charge audit':'खर्च तपशील','Evidence audit':'पुरावा तपशील','Missing':'अपूर्ण','User assumption':'वापरकर्त्याचे गृहीतक','Verified source':'पडताळलेला स्रोत','Not applicable':'लागू नाही','seller':'विक्रेता','buyer':'खरेदीदार','all':'संपूर्ण शिपमेंट','shipment':'शिपमेंट','purchased':'खरेदी एकक','saleable':'विक्रीयोग्य एकक','invoiced':'बिल एकक','unit':'बिल एकक','markup':'खर्चावरील वाढ (Markup)','margin':'विक्री किमतीवरील नफा (Margin)','quote':'विक्रेता कोटेशन','landed':'पोहोच खर्च','manual':'मॅन्युअल घोषित मूल्य','value':'सीमाशुल्क मूल्य','value+duty':'मूल्य + शुल्क','road':'रस्ता','sea':'समुद्र','air':'हवाई','rail':'रेल्वे','multimodal':'बहुविध','packing':'पॅकिंग','handling':'हाताळणी','inlandTransport':'देशांतर्गत वाहतूक','exportClearance':'निर्यात क्लिअरन्स','freight':'मालवाहतूक भाडे','insurance':'विमा','destinationHandling':'गंतव्य हाताळणी','localDelivery':'स्थानिक डिलिव्हरी','bankFx':'बँक / FX शुल्क','custom':'इतर खर्च','piece':'नग','kg':'किलो','tonne':'टन','carton':'कार्टन','IN':'भारत','AE':'UAE','US':'अमेरिका','CN':'चीन','GB':'ब्रिटन'};
+const enLabels={packing:'Packing',handling:'Handling',inlandTransport:'Inland transport',exportClearance:'Export clearance',freight:'Freight',insurance:'Insurance',destinationHandling:'Destination handling',localDelivery:'Local delivery',bankFx:'Bank / FX fees',custom:'Custom charge',seller:'Seller',buyer:'Buyer',all:'Whole shipment',shipment:'Per shipment',purchased:'Per purchased unit',saleable:'Per saleable unit',invoiced:'Per invoiced unit',unit:'Per invoiced unit',markup:'Markup on cost',margin:'Margin on selling price',quote:'Seller quote',landed:'Buyer landed cost',manual:'Manual declared value',value:'Customs value','value+duty':'Customs value + duty',IN:'India',AE:'UAE',road:'Road',sea:'Sea',air:'Air',rail:'Rail',multimodal:'Multimodal'};
+Object.assign(mr,{'Quote adjustment':'कोटेशन समायोजन','Tax base adjustment':'कर आधार समायोजन','swsAmount':'SWS रक्कम','US Customs duty':'अमेरिका सीमाशुल्क','UK import VAT valuation':'UK आयात VAT मूल्यांकन','Germany import VAT law':'जर्मनी आयात VAT कायदा','Saudi import VAT guide':'सौदी आयात VAT मार्गदर्शक','China customs tax calculation':'चीन सीमाशुल्क व कर गणना','Australia import GST':'ऑस्ट्रेलिया आयात GST','Singapore Customs GST':'सिंगापूर सीमाशुल्क GST','ICC Incoterms 2020':'ICC इन्कोटर्म्स 2020','Trade finance guide':'व्यापार वित्त मार्गदर्शक','India ICEGATE duty calculator':'भारत ICEGATE सीमाशुल्क गणक','India customs compliance':'भारत सीमाशुल्क अनुपालन','India–UAE CEPA':'भारत–UAE CEPA','India–UAE CEPA — Ministry alternate page':'भारत–UAE CEPA — मंत्रालयाचे पर्यायी पृष्ठ','Dubai Customs tariff':'दुबई सीमाशुल्क टॅरिफ','UAE Federal Tax Authority':'UAE फेडरल कर प्राधिकरण','ICEGATE':'ICEGATE', 'Manual SWS amount when other duties apply (INR)':'इतर शुल्क असल्यास मॅन्युअल SWS रक्कम (INR)','Payment terms':'पेमेंट अटी','Payment method':'पेमेंट पद्धत','Advance (%)':'आगाऊ (%)','Balance days after shipment':'शिपमेंटनंतर उर्वरित पेमेंट दिवस','Financing assessment':'वित्तपुरवठा तपासणी','Financed principal':'कर्जाची मूळ रक्कम','Annual finance rate (%)':'वार्षिक व्याज (%)','Finance days':'कर्जाचे दिवस','Finance payer':'व्याज भरणारा','Payment schedule':'पेमेंट वेळापत्रक','Advance payment':'आगाऊ रक्कम','Balance payment':'उर्वरित रक्कम','Financing cost':'व्याज खर्च','importClearance':'आयात क्लिअरन्स','unloading':'माल उतरवणे','Apply suggested cost allocation':'सुचवलेले खर्च वाटप लागू करा','Advanced details':'सविस्तर पर्याय','Basic details':'मूलभूत पर्याय','reverse':'UAE → भारत इलेक्ट्रॉनिक्स','SWS rate (%) on BCD':'BCD वर SWS (%)','Other customs duties (INR)':'इतर सीमाशुल्क (INR)','Additional cess amount (INR)':'अतिरिक्त उपकर (INR)','Customs valuation & taxes':'सीमाशुल्क मूल्य आणि कर','DDP importer eligibility confirmed':'DDP आयातदार पात्रता तपासली','India import BCD (%)':'भारत आयात BCD (%)','India import IGST (%)':'भारत आयात IGST (%)','Quick mode':'सोपे स्वरूप','Advanced mode':'सविस्तर स्वरूप'});
+Object.assign(enLabels,{importClearance:'Import clearance',unloading:'Destination unloading'});
+Object.assign(mr,{'Calculate estimate':'अंदाज मोजा','Customs FX':'सीमाशुल्क विनिमय दर','SWS':'सामाजिक कल्याण अधिभार','Other customs duties':'इतर सीमाशुल्क','Additional cess':'अतिरिक्त उपकर','value':'मूल्य','customsFx':'सीमाशुल्क विनिमय दर','adjustment':'समायोजन','dutyRate':'शुल्क दर','taxRate':'कर दर','taxAdjustment':'कर आधार समायोजन','swsRate':'सामाजिक कल्याण अधिभार दर','otherDuty':'इतर सीमाशुल्क','cessAmount':'उपकर रक्कम','dutyAmount':'शुल्क रक्कम','taxAmount':'कर रक्कम','HS6':'HS6','Tariff':'टॅरिफ','Documents':'कागदपत्रे','CEPA':'CEPA'});
+
+Object.assign(mr,{
+ '100% advance':'१००% आगाऊ', 'Advance + balance (T/T)':'आगाऊ आणि उर्वरित (T/T)', 'T/T at agreed milestone':'ठरलेल्या टप्प्यावर T/T', 'Letter of credit — sight':'दर्शनी पतपत्र', 'Letter of credit — usance':'मुदतीचे पतपत्र', 'Documents against payment (D/P)':'पेमेंटनंतर कागदपत्रे (D/P)', 'Documents against acceptance (D/A)':'स्वीकृतीनंतर कागदपत्रे (D/A)', 'Open account':'खुले खाते', 'Consignment (estimated collection)':'कन्साइनमेंट (अंदाजे वसुली)', 'Escrow':'एस्क्रो', 'Custom split':'वैयक्तिक विभागणी', 'Custom multi-installment schedule':'अनेक सानुकूल हप्ते',
+ 'Ex Works':'कारखान्यात सुपूर्द', 'Free Carrier':'वाहकाकडे सुपूर्द', 'Free Alongside Ship':'जहाजाजवळ सुपूर्द', 'Free On Board':'जहाजावर सुपूर्द', 'Cost and Freight':'किंमत व वाहतूक भाडे', 'Cost, Insurance and Freight':'किंमत, विमा व वाहतूक भाडे', 'Carriage Paid To':'वाहतूक भाडे भरून सुपूर्द', 'Carriage and Insurance Paid To':'वाहतूक व विमा भरून सुपूर्द', 'Delivered at Place':'ठिकाणी सुपूर्द', 'Delivered at Place Unloaded':'माल उतरवून सुपूर्द', 'Delivered Duty Paid':'शुल्क भरून सुपूर्द'
+});
+const mrRisk={EXW:'माल मूळ ठिकाणी उपलब्ध; चढवलेला नाही.',FCA:'ठरलेल्या मूळ ठिकाणी वाहकाकडे सुपूर्द.',FAS:'मूळ बंदरात जहाजाजवळ सुपूर्द.',FOB:'मूळ बंदरात जहाजावर सुपूर्द.',CFR:'जोखीम मूळ बंदरात जहाजावर सुपूर्द केल्यावर बदलते.',CIF:'जोखीम मूळ बंदरात जहाजावर सुपूर्द केल्यावर बदलते.',CPT:'मूळ ठिकाणी वाहकाकडे सुपूर्द केल्यावर जोखीम बदलते.',CIP:'मूळ ठिकाणी वाहकाकडे सुपूर्द केल्यावर जोखीम बदलते.',DAP:'गंतव्य ठिकाणी माल उतरवण्यास तयार असताना सुपूर्द.',DPU:'गंतव्य ठिकाणी माल उतरवल्यानंतर सुपूर्द.',DDP:'गंतव्य ठिकाणी माल उतरवण्यास तयार असताना सुपूर्द.'};
+
+const t=s=>{if(lang!=='mr')return enLabels[s]||s;if(mr[s])return mr[s];const parts=typeof s==='string'?s.split(' · '):[];if(parts.length>1)return parts.map(t).join(' · ');const moneyLabel=typeof s==='string'?s.match(/^(.+) \(([A-Z]{3})\)$/):null;if(moneyLabel&&mr[moneyLabel[1]])return mr[moneyLabel[1]]+' ('+moneyLabel[2]+')';const customsFx=typeof s==='string'?s.match(/^Customs FX \(([A-Z]{3}) per 1 input currency\)$/):null;if(customsFx)return 'सीमाशुल्क FX (एका इनपुट चलनामागे '+customsFx[1]+')';return enLabels[s]||s;};
+const phrase=(en,mar)=>lang==='mr'?mar:en;
+const options=arr=>arr.map(x=>Array.isArray(x)?x:[x,t(x)]);
+function field(parent,label,obj,key,opts={}){const wrap=el('div',null,'field'+(opts.wide?' wide':'')),id='field-'+(++uid),lab=el('label',t(label));lab.htmlFor=id;let input;if(opts.options){input=el('select');for(const [val,name] of options(opts.options)){const o=el('option',name);o.value=val;input.append(o);}if(!Array.from(input.options).some(o=>o.value===(obj[key]??''))){const o=el('option',obj[key]||'—');o.value=obj[key]||'';input.prepend(o);}input.value=obj[key]??'';}else{input=el(opts.textarea?'textarea':'input');if(!opts.textarea)input.type=opts.check?'checkbox':opts.type||'text';if(opts.decimal)input.inputMode='decimal';if(opts.check)input.checked=!!obj[key];else input.value=obj[key]??'';if(opts.placeholder)input.placeholder=opts.placeholder;}input.id=id;input.addEventListener('input',()=>{const previous=obj[key];obj[key]=opts.check?input.checked:input.value;if(opts.change&&previous!==obj[key])opts.change();markDirty();if(opts.refresh){const focused=document.activeElement===input;const labelText=lab.textContent;const matches=[...document.querySelectorAll('#editor label')].filter(x=>x.textContent===labelText);const position=matches.indexOf(lab);const openTitles=[...document.querySelectorAll('#editor details[open]')].map(d=>d.firstElementChild.textContent);renderEditor();for(const d of document.querySelectorAll('#editor details'))if(openTitles.includes(d.firstElementChild.textContent))d.open=true;if(focused){const labels=[...document.querySelectorAll('#editor label')].filter(x=>x.textContent===labelText);const replacement=labels[position];if(replacement)document.getElementById(replacement.htmlFor)?.focus();}}});if(opts.commit)input.addEventListener('change',()=>{opts.commit();markDirty();setTimeout(()=>{const current=document.activeElement;const currentLabel=current?.labels?.[0];const labelText=currentLabel?.textContent;const position=currentLabel?[...document.querySelectorAll('#editor label')].filter(x=>x.textContent===labelText).indexOf(currentLabel):-1;const openTitles=[...document.querySelectorAll('#editor details[open]')].map(d=>d.firstElementChild.textContent);renderEditor();for(const d of document.querySelectorAll('#editor details'))if(openTitles.includes(d.firstElementChild.textContent))d.open=true;if(position>=0){const labels=[...document.querySelectorAll('#editor label')].filter(x=>x.textContent===labelText);const replacement=labels[position];if(replacement)document.getElementById(replacement.htmlFor)?.focus();}},0);});wrap.append(lab,input);parent.append(wrap);return input;}
+function section(parent,num,title){const p=el('section',null,'panel');p.append(el('div',num,'step'),el('h2',t(title)));parent.append(p);return p;}
+function grid(p){const g=el('div',null,'fields');p.append(g);return g;}
+function detail(p,title,open=false){const d=el('details');d.open=open;d.append(el('summary',t(title)));p.append(d);return d;}
+function btn(text,fn,cls='secondary'){const b=el('button',t(text),cls);b.type='button';b.onclick=fn;return b;}
+function markDirty(){dirty=true;unsaved=true;last=null;$('results').replaceChildren(el('h2',t('Estimate results')),el('p',phrase('Inputs changed. Calculate again before printing.','इनपुट बदलले. प्रिंटपूर्वी पुन्हा मोजा.')));$('print').disabled=true;}
+function evidence(p,title,e,cepa=false,skipStatus=false){const d=detail(p,title),g=grid(d);if(!skipStatus)field(g,'Status',e,'status',{options:statuses});field(g,'Source URL',e,'url',{type:'url'});field(g,'Applicable date',e,'date',{type:'date'});field(g,'Evidence / notes',e,'note',{textarea:true,wide:true});field(g,'I checked the cited source and evidence',e,'attested',{check:true});if(cepa){field(g,'Tariff line',e,'tariffLine');field(g,'Origin rule',e,'originRule');field(g,'Origin proof reference',e,'proof');}}
+function renderEditor(){const ed=$('editor');ed.replaceChildren();let p=section(ed,'01','Shipment'),g=grid(p);model.customsMode ||= 'country';field(g,phrase('Customs model','सीमाशुल्क पद्धत'),model,'customsMode',{options:[['country',phrase('India / UAE specific','भारत / UAE विशेष')],['generic',phrase('Worldwide manual amounts','जागतिक मॅन्युअल रक्कम')],['sg-gst',phrase('Singapore GST: limited manual estimate','सिंगापूर GST: मर्यादित मॅन्युअल अंदाज')],['country-manual',phrase('Other country: limited manual estimate','इतर देश: मर्यादित मॅन्युअल अंदाज')]],refresh:true,change:()=>{if(model.customsMode==='generic'){resetGenericInputs();for(const it of model.items){it.customs.valueCurrency=model.currency;it.customs.dutyAmount='';it.customs.taxAmount='';it.customs.evidence.dutyAmount={status:'Missing'};it.customs.evidence.taxAmount={status:'Missing'};}}else if(model.customsMode==='country-manual'){model.destination='';resetJurisdictionInputs();}else if(model.customsMode==='sg-gst'){model.destination='SG';resetGenericInputs();for(const it of model.items){it.customs.mode='manual';it.customs.valueCurrency='SGD';it.customs.taxBase='value+duty';}}else{model.dispatch='IN';switchCorridor();}}});if(model.customsMode==='generic'||model.customsMode==='sg-gst'||model.customsMode==='country-manual'){field(g,'Dispatch country',model,'dispatch',{options:countryOptions(),refresh:true,change:()=>{if(model.customsMode==='country-manual')resetJurisdictionInputs();else resetGenericInputs()}});if(model.customsMode==='generic')field(g,'Destination country',model,'destination',{options:countryOptions(),refresh:true,change:resetGenericInputs});else if(model.customsMode==='country-manual'){const names=new Intl.DisplayNames([lang==='mr'?'mr':'en'],{type:'region'});field(g,'Destination country',model,'destination',{options:[['',phrase('Select destination','गंतव्य निवडा')],...Object.keys(importProfiles).map(code=>[code,names.of(code)+' ('+code+')'])],refresh:true,change:resetJurisdictionInputs});}else g.append(el('p',phrase('Destination: Singapore','गंतव्य: सिंगापूर')));g.append(el('p',model.customsMode==='generic'?phrase('Manual customs amounts only; legal compliance is not determined.','फक्त मॅन्युअल सीमाशुल्क रक्कम; कायदेशीर अनुपालन ठरवले जात नाही.'):phrase('Limited country estimate. Verify the value, duties, rate, exceptions and recovery.','मर्यादित देशनिहाय अंदाज. मूल्य, शुल्क, दर, अपवाद व परतावा तपासा.'),'hint'));}else{field(g,'Dispatch country',model,'dispatch',{options:['IN','AE'],refresh:true,change:switchCorridor});g.append(el('p',t('Destination country')+': '+t(model.destination)));}field(g,'Incoterm',model,'incoterm',{options:terms.map(x=>[x,x+' — '+t(termRules[x].name)]),refresh:true,change:()=>{model.namedPlace='';model.ddpConfirmed=false;for(const it of model.items)resetItemCustoms(it);}});field(g,'Named delivery point',model,'namedPlace');field(g,'Transport mode',model,'mode',{options:['road','sea','air','rail','multimodal']});field(g,'Reporting currency',model,'currency',{options:currencies,refresh:true,change:()=>{for(const key of Object.keys(model.fx))model.fx[key]='';model.ddpConfirmed=false;model.cap.amount='';model.payment.principal='';for(const flow of model.payment.cashFlows||[])flow.amount='';for(const it of model.items)if(it.customs.mode==='quote'){it.customs.customsFx='';it.customs.evidence.customsFx={status:'Missing'};}}});p.append(el('p',lang==='mr'?mrRisk[model.incoterm]:termRules[model.incoterm].risk,'hint'),btn('Apply suggested cost allocation',()=>{applyTemplate(model);markDirty();renderEditor();}));p.append(el('p',phrase('Suggested allocations are editable. Confirm actual named point, carrier charges, insurance and contract. Changing term does not change prices or payer until you apply the template.','सुचवलेले वाटप बदलता येते. करार, ठिकाण, वाहतूक आणि विमा तपासा. टेम्पलेट लागू करेपर्यंत खर्च किंवा दर बदलत नाहीत.'),'hint'));if(model.incoterm==='DDP')field(g,'DDP importer eligibility confirmed',model,'ddpConfirmed',{check:true});
+ p.append(el('p',phrase('Changing route, model, origin, Incoterm or currency clears affected values and evidence. Review the fields before recalculating.','मार्ग, पद्धत, मूळ देश, Incoterm किंवा चलन बदलल्यास संबंधित रक्कम आणि पुरावे पुसले जातात. पुन्हा मोजण्यापूर्वी फील्ड तपासा.'),'hint'));
+ const fx=detail(p,'Commercial FX',advanced);fx.append(el('p',t('Reporting currency per 1 foreign unit; blank is unknown.'),'hint'));g=grid(fx);const usedCurrencies=[...new Set(['AED','USD','EUR','GBP','INR',...Object.keys(model.fx),...model.items.map(x=>x.supplierCurrency),...model.charges.map(x=>x.currency),...model.items.map(x=>x.customs.valueCurrency)])];for(const c of usedCurrencies.filter(c=>c!==model.currency))field(g,`${c} → ${model.currency}`,model.fx,c,{decimal:true});
+ p=section(ed,'02','Items');p.append(el('p',phrase('Supplier purchase is seller-paid and included in quote. Quantities must use the same unit for each item. Shared shipment charges use allocation weights; default 1 = equal shares.','पुरवठादार खरेदी विक्रेत्याच्या कोटेशनमध्ये समाविष्ट आहे. एका वस्तूचे सर्व प्रमाण एकाच एककात. सामायिक खर्च वाटप वजनानुसार; 1 = समान वाटा.'),'hint'));
+ model.items.forEach((it,i)=>{const card=el('div',null,'card'),head=el('div',null,'card-head');head.append(el('h3',`${phrase('Item','वस्तू')} ${i+1}`));if(model.items.length>1)head.append(btn('Remove',()=>{model.items=model.items.filter(x=>x.id!==it.id);model.charges=model.charges.filter(x=>x.itemId!==it.id);if(model.cap.itemId===it.id)model.cap.itemId=model.items[0].id;markDirty();renderEditor();},'danger'));card.append(head);g=grid(card);field(g,'Description',it,'description',{wide:true});field(g,'Origin country / region (two-letter code)',it,'origin',{commit:()=>{model.ddpConfirmed=false;it.tariff='';it.evidence.tariff={status:'Missing'};it.evidence.cepa={status:'Missing'};it.evidence.documents={status:'Missing'};resetItemCustoms(it);}});field(g,'Unit',it,'unit',{options:units});field(g,'Purchased quantity',it,'quantity',{decimal:true});field(g,'Supplier / production rate',it,'supplierRate',{decimal:true});field(g,'Invoiced quantity',it,'invoiced',{decimal:true});field(g,'Saleable quantity',it,'saleable',{decimal:true});g.append(btn(phrase('Use purchased quantity for both','दोन्हींसाठी खरेदी प्रमाण वापरा'),()=>{it.invoiced=it.quantity;it.saleable=it.quantity;markDirty();renderEditor();}));field(g,'Supplier currency',it,'supplierCurrency',{options:currencies,refresh:true,change:()=>{it.supplierRate='';}});let d=detail(card,'Classification & document evidence',advanced),dg=grid(d);field(dg,'HS6 (optional)',it,'hs6');field(dg,'Destination tariff code',it,'tariff');field(dg,'Shared-cost allocation weight',it,'weight',{decimal:true});for(const [k,l] of [['hs6','HS6 evidence'],['tariff','Tariff evidence'],['documents','Permit / certificate review'],['cepa',((model.dispatch==='IN'&&model.destination==='AE')||(model.dispatch==='AE'&&model.destination==='IN'))?'CEPA review (no automatic discount)':phrase('Preference review (no automatic discount)','प्राधान्य सवलत तपासणी (स्वयंचलित सवलत नाही)')]])evidence(d,l,it.evidence[k],k==='cepa');d=detail(card,'Customs valuation & taxes',advanced);const c=it.customs,cc=model.customsMode==='generic'?c.valueCurrency:customsCurrency(),isIN=model.destination==='IN';c.evidence ??= {};for(const key of ['value','customsFx','adjustment','dutyRate','taxRate','taxAdjustment','swsRate','swsAmount','otherDuty','cessAmount','dutyAmount','taxAmount'])c.evidence[key] ??= {status:'Missing'};if(model.customsMode==='country-manual'&&importProfiles[model.destination]?.kind!=='legacy'){const profile=importProfiles[model.destination];if(!profile)d.append(el('p',phrase('Select a supported destination above.','वर समर्थित गंतव्य निवडा.'),'hint'));else{c.mode='manual';c.valueCurrency=profile.currency;c.dutyAmount ??= '';c.evidence.dutyAmount ??= {status:'Missing'};g=grid(d);const labels=[['value','Declared customs value','घोषित सीमाशुल्क मूल्य'],...(model.destination==='US'?[['dutyRate','Ad valorem duty rate (%)','मूल्यानुसार शुल्क दर (%)']]:[['dutyAmount','Customs duty payable','लागू सीमाशुल्क']]),['otherDuty',model.destination==='CN'?'Import consumption tax':model.destination==='AU'?'Other duties and wine equalisation tax':model.destination==='US'?'Other import duties, taxes or fees':'Other payable duties and excise in tax base',model.destination==='CN'?'आयात उपभोग कर':model.destination==='AU'?'इतर शुल्क आणि वाइन समानता कर':model.destination==='US'?'इतर आयात शुल्क, कर किंवा फी':'कर आधारातील इतर लागू शुल्क व उत्पादन कर'],...(['GB','DE','SA','AU'].includes(model.destination)?[['taxAdjustment','Eligible incidental expenses in tax base only','कर आधारात समाविष्ट पात्र आनुषंगिक खर्च']]:[]),...(model.destination==='US'?[]:[['taxRate','Import VAT / GST rate (%)','आयात VAT / GST दर (%)']])];for(const [key,en,mr] of labels){c.evidence[key] ??= {status:'Missing'};const name=phrase(en,mr)+(key.endsWith('Rate')?'':' ('+profile.currency+')');field(g,name,c,key,{decimal:true});field(g,name+' · '+t('Status'),c.evidence[key],'status',{options:statuses});evidence(d,name+' · '+phrase('evidence','पुरावा'),c.evidence[key],false,true);}d.append(el('p',phrase('Limited ordinary-import estimate. Confirm valuation, applicable amounts and rates. Enter incidental expenses in the cost sheet once; here they affect only the tax base. Specific or compound duties and exceptions require separate review.','सामान्य आयातीसाठी मर्यादित अंदाज. मूल्यांकन, लागू रक्कम व दर तपासा. आनुषंगिक खर्च खर्चपत्रकात एकदाच भरा; येथे तो फक्त कर आधारात वापरला जातो. विशिष्ट किंवा संयुक्त शुल्क आणि अपवाद स्वतंत्रपणे तपासा.'),'hint'));}}else if(model.customsMode==='sg-gst'){c.mode='manual';c.valueCurrency='SGD';c.taxBase='value+duty';c.dutyAmount ??= '';c.evidence.value ??= {status:'Missing'};c.evidence.dutyAmount ??= {status:'Missing'};c.evidence.taxRate ??= {status:'Missing'};g=grid(d);for(const [key,en,mr] of [['value','Customs value or last selling price (SGD)','सीमाशुल्क मूल्य किंवा अंतिम विक्री किंमत (SGD)'],['dutyAmount','All import duties payable (SGD)','लागू सर्व आयात शुल्क (SGD)'],['taxRate','Singapore GST rate (%)','सिंगापूर GST दर (%)']]){field(g,phrase(en,mr),c,key,{decimal:true});field(g,phrase(en+' status',mr+' स्थिती'),c.evidence[key],'status',{options:statuses});evidence(d,phrase(en+' evidence',mr+' पुरावा'),c.evidence[key],false,true);}d.append(el('p',phrase('GST is calculated on the entered customs value or last selling price plus all duties. You must determine the correct base, rate and exemptions.','भरलेले सीमाशुल्क मूल्य किंवा अंतिम विक्री किंमत आणि सर्व शुल्क यांच्या बेरजेवर GST मोजला जातो. योग्य आधार, दर व सवलती स्वतः ठरवा.'),'hint'));}else if(model.customsMode==='generic'){c.dutyAmount ??= '';c.taxAmount ??= '';c.evidence.dutyAmount ??= {status:'Missing'};c.evidence.taxAmount ??= {status:'Missing'};g=grid(d);field(g,phrase('Customs amount currency','सीमाशुल्क चलन'),c,'valueCurrency',{options:currencies,refresh:true,change:()=>{c.dutyAmount='';c.taxAmount='';c.evidence.dutyAmount={status:'Missing'};c.evidence.taxAmount={status:'Missing'};model.ddpConfirmed=false;}});for(const [key,en,mr] of [['dutyAmount','Manual duty amount','मॅन्युअल आयात शुल्क'],['taxAmount','Manual import tax amount','मॅन्युअल आयात कर']]){field(g,phrase(en,mr),c,key,{decimal:true});field(g,phrase(en+' status',mr+' स्थिती'),c.evidence[key],'status',{options:statuses});}d.append(el('p',phrase('Enter actual assumed amounts; blank remains unknown. No jurisdiction-specific rules are inferred.','गृहीत रक्कम भरा; रिकामे म्हणजे अज्ञात. देशाचे नियम स्वयंचलितपणे लावले जात नाहीत.'),'hint'));}else{d.append(el('p',`${cc} · ${model.incoterm==='DDP'?phrase('Seller — included in quote; manual valuation only','विक्रेता — कोटेशनमध्ये समाविष्ट; फक्त मॅन्युअल मूल्यांकन'):phrase('Buyer — outside quote','खरेदीदार — कोटेशनबाहेर')}`,'hint'));g=grid(d);field(g,'Valuation mode',c,'mode',{options:[['manual',t('Manual declared value')],['quote',phrase(`Quote + explicit ${cc} adjustment`,`कोटेशन + स्पष्ट ${cc} समायोजन`)]],refresh:true,change:()=>{c.customsFx='';c.evidence.customsFx={status:'Missing'};}});const keys=[];if(c.mode==='manual'){field(g,'Manual declared value',c,'value',{decimal:true});field(g,'Declared value currency',c,'valueCurrency',{options:currencies,refresh:true,change:()=>{c.customsFx='';c.evidence.customsFx={status:'Missing'};c.value='';c.evidence.value={status:'Missing'};}});keys.push(['value','Manual declared value']);}else{field(g,`Quote adjustment (${cc})`,c,'adjustment',{decimal:true});keys.push(['adjustment',`Quote adjustment (${cc})`]);}if((c.mode==='manual'?c.valueCurrency:model.currency)!==cc){field(g,`Customs FX (${cc} per 1 input currency)`,c,'customsFx',{decimal:true});keys.push(['customsFx','Customs FX']);}field(g,isIN?'India import BCD (%)':'Duty rate (%)',c,'dutyRate',{decimal:true});field(g,isIN?'India import IGST (%)':'Import tax rate (%)',c,'taxRate',{decimal:true});field(g,'Tax base selection',c,'taxBase',{options:[['','—'],['value',t('value')],['value+duty',t('value+duty')]]});field(g,`Tax base adjustment (${cc})`,c,'taxAdjustment',{decimal:true});keys.push(['dutyRate','Duty rate (%)'],['taxRate','Import tax rate (%)'],['taxAdjustment',`Tax base adjustment (${cc})`]);if(isIN){for(const [key,label] of [['swsRate','SWS rate (%) on BCD'],['swsAmount','Manual SWS amount when other duties apply (INR)'],['otherDuty','Other customs duties (INR)'],['cessAmount','Additional cess amount (INR)']]){field(g,label,c,key,{decimal:true});keys.push([key,label]);}}if(isIN)d.append(el('p',phrase('Manual SWS overrides the BCD-rate estimate. Exclude SWS from other duties; if uncertain, leave the manual amount missing.','मॅन्युअल SWS रक्कम BCD दरावरील अंदाजाऐवजी वापरली जाते. इतर शुल्कात SWS समाविष्ट करू नका; खात्री नसल्यास मॅन्युअल रक्कम रिकामी ठेवा.'),'hint'));for(const [key,label] of keys){field(g,label+' · '+t('Status'),c.evidence[key],'status',{options:statuses});evidence(d,label+' · '+phrase('evidence','पुरावा'),c.evidence[key],false,true);}d.append(el('p',phrase('Manual gross tax estimate; confirm bases and rates. No automatic preference, recovery or special duty inference.','स्थूल कराचा मॅन्युअल अंदाज; आधार आणि दर तपासा. स्वयंचलित सवलत किंवा कर परतावा नाही.'),'hint'));}p.append(card);});
+ p.append(btn('Add item',()=>{model.items.push(blankItem('item-'+(++uid),model.dispatch,model.destination));markDirty();renderEditor();}));
+ p=section(ed,'03','Cost sheet');p.classList.add('cost-sheet');p.append(el('p',phrase('Buyer direct charges must be outside quote. Seller outside-quote charges are separately reimbursed at cost. Mark absent charges Not applicable; blank is never zero. Use one standard category per item or shipment, with unique references.','खरेदीदाराचे थेट खर्च कोटेशनबाहेर. विक्रेत्याचे बाहेरील खर्च स्वतंत्रपणे मूळ किमतीत परतफेड. नसलेले खर्च लागू नाही असे निवडा; रिकामे म्हणजे शून्य नाही. प्रत्येक प्रकार एकदाच, अद्वितीय संदर्भासह.'),'hint'));
+ const otherCosts=el('details');otherCosts.append(el('summary',phrase('Other shipment costs','इतर शिपमेंट खर्च')));model.charges.forEach((c,i)=>{const card=el('div',null,'card'),head=el('div',null,'card-head');head.append(el('h3',`${i+1}. ${t(c.category)}`),btn('Remove',()=>{model.charges.splice(i,1);markDirty();renderEditor();},'danger'));card.append(head);g=grid(card);field(g,'Amount / rate',c,'amount',{decimal:true});field(g,'Currency',c,'currency',{options:currencies,refresh:true,change:()=>{c.amount='';c.evidence={status:'Missing'};}});field(g,'Payer',c,'payer',{options:['seller','buyer'],refresh:true,change:()=>{c.inQuote=c.payer==='seller';}});field(g,'Status',c.evidence,'status',{options:statuses});const cd=detail(card,'Advanced details',advanced);g=grid(cd);field(g,'Charge reference',c,'ref');field(g,'Category',c,'category',{options:categories,refresh:true});field(g,'Item scope',c,'itemId',{options:[['all',t('all')],...model.items.map((it,j)=>[it.id,`${phrase('Item','वस्तू')} ${j+1}: ${it.description||it.id}`])]});field(g,'Included in seller quote',c,'inQuote',{check:true});field(g,'Basis',c,'basis',{options:['shipment','purchased','saleable','invoiced']});const d=detail(cd,phrase('Source and evidence','स्रोत आणि पुरावा'));const eg=grid(d);field(eg,'Source URL',c.evidence,'url',{type:'url'});field(eg,'Applicable date',c.evidence,'date',{type:'date'});field(eg,'Evidence / notes',c.evidence,'note',{textarea:true});field(eg,'I checked the cited source and evidence',c.evidence,'attested',{check:true});if(advanced||['packing','inlandTransport','freight','insurance'].includes(c.category))p.append(card);else otherCosts.append(card);});if(!advanced)p.append(otherCosts);p.append(btn('Add charge',()=>{model.charges.push(blankCharge('custom','custom-'+(++uid)));markDirty();renderEditor();}));
+ p=section(ed,'04','Payment terms');g=grid(p);field(g,'Payment method',model.payment,'method',{options:Object.entries(paymentMethods).map(([key,label])=>[key,t(label)]),refresh:true,change:()=>{model.payment=paymentPreset(model.payment.method);model.payment.finance='unknown';}});field(g,phrase('Shipment date (optional)','शिपमेंट तारीख (ऐच्छिक)'),model.payment,'shipmentDate',{type:'date'});if(model.payment.method==='milestones'){const md=detail(p,phrase('Payment installments (day 0 = shipment)','पेमेंट हप्ते (दिवस 0 = शिपमेंट)'),true);model.payment.installments.forEach((x,i)=>{const mg=grid(md);field(mg,phrase('Milestone','टप्पा'),x,'label');field(mg,phrase('Share (%)','वाटा (%)'),x,'percent',{decimal:true});field(mg,phrase('Day relative to shipment','शिपमेंटच्या तुलनेत दिवस'),x,'day',{decimal:true});mg.append(btn('Remove',()=>{model.payment.installments.splice(i,1);markDirty();renderEditor();},'danger'));});md.append(btn(phrase('Add installment','हप्ता जोडा'),()=>{model.payment.installments.push({label:'',percent:'',day:''});markDirty();renderEditor();}));}else{field(g,'Advance (%)',model.payment,'advance',{decimal:true});field(g,'Balance days after shipment',model.payment,'days',{decimal:true});}field(g,'Financing assessment',model.payment,'finance',{options:[['none',phrase('No financing cost (explicit assumption)','व्याज खर्च नाही (गृहीतक)')],['manual',phrase('Calculate simple interest','साधे व्याज मोजा')],['cashflow',phrase('Dated cash-flow financing','दिनांकित कर्ज प्रवाह')],['unknown',t('Missing')]],refresh:true,change:()=>{if(model.payment.finance==='cashflow'){model.payment.dayCount ||= '';model.payment.financeEnd ||= '';model.payment.cashFlows ||= [{date:'',kind:'draw',amount:''}];}}});if(model.payment.finance==='manual'){for(const [l,k] of [['Financed principal','principal'],['Annual finance rate (%)','annual'],['Finance days','financeDays']])field(g,l,model.payment,k,{decimal:true});field(g,'Finance payer',model.payment,'payer',{options:['seller','buyer']});}if(model.payment.finance==='cashflow'){field(g,'Annual finance rate (%)',model.payment,'annual',{decimal:true});field(g,phrase('Day-count convention','दिवस मोजण्याची पद्धत'),model.payment,'dayCount',{options:[['','—'],['ACT/365','ACT/365'],['ACT/360','ACT/360']]});field(g,phrase('Financing end date','कर्ज गणनेची शेवटची तारीख'),model.payment,'financeEnd',{type:'date'});field(g,'Finance payer',model.payment,'payer',{options:['seller','buyer']});const flows=detail(p,phrase('Loan drawdowns and repayments','कर्ज उचल आणि परतफेड'),true);for(const [i,flow] of model.payment.cashFlows.entries()){const fg=grid(flows);field(fg,phrase('Date','तारीख'),flow,'date',{type:'date'});field(fg,phrase('Flow type','प्रवाह प्रकार'),flow,'kind',{options:[['draw',phrase('Drawdown','कर्ज उचल')],['repay',phrase('Repayment','परतफेड')]]});field(fg,phrase('Amount','रक्कम'),flow,'amount',{decimal:true});fg.append(btn(phrase('Remove flow','प्रवाह काढा'),()=>{model.payment.cashFlows.splice(i,1);markDirty();renderEditor()},'danger'));}flows.append(btn(phrase('Add flow','प्रवाह जोडा'),()=>{model.payment.cashFlows.push({date:'',kind:'draw',amount:''});markDirty();renderEditor()}));flows.append(el('p',phrase('Simple interest on outstanding principal through the specified end date. Enter repayments explicitly.','दिलेल्या शेवटच्या तारखेपर्यंत शिल्लक मूळ रकमेवर साधे व्याज. परतफेड स्पष्ट भरा.'),'hint'));}p.append(el('p',phrase('Payment dates and advance are user assumptions. Enter bank/LC fees once in Bank / FX fees; enter explicit financed principal in reporting currency, never repeat the finance cost in cost sheet.','पेमेंट तारीख आणि आगाऊ रक्कम गृहीत आहेत. बँक/LC शुल्क एकदाच खर्चात भरा; व्याजाची मूळ रक्कम हिशोबाच्या चलनात भरा.'),'hint'));p=section(ed,'05','Profit and buyer ceiling');g=grid(p);field(g,'Profit method',model.profit,'mode',{options:['markup','margin']});field(g,'Profit rate (%)',model.profit,'rate',{decimal:true});field(g,'Cap scope',model.cap,'scope',{options:['quote','landed']});field(g,'Cap basis',model.cap,'basis',{options:['shipment','unit']});field(g,'Supplier item to solve',model.cap,'itemId',{options:model.items.map((it,i)=>[it.id,`${i+1}. ${it.description||it.id}`])});field(g,'Buyer cap (reporting currency; optional)',model.cap,'amount',{decimal:true});p.append(el('p',phrase('Unit cap applies to the selected item’s invoiced unit; shipment cap covers all items. Other supplier rates stay fixed. A quote-only cap excludes separately reimbursed and buyer direct costs.','एकक मर्यादा निवडलेल्या वस्तूच्या बिल एककामागे; शिपमेंट मर्यादा सर्व वस्तूंवर. इतर पुरवठादार दर स्थिर. फक्त कोटेशन मर्यादेत स्वतंत्र परतफेड आणि खरेदीदाराचा थेट खर्च नाही.'),'hint'));p.append(btn('Calculate estimate',()=>{run();$('summary').scrollIntoView({block:'start'});}));
+}
+const evidenceNames={value:'Customs value',customsFx:'Customs FX',adjustment:'Quote adjustment',dutyRate:'Duty rate (%)',taxRate:'Import tax rate (%)',taxAdjustment:'Tax base adjustment',swsRate:'SWS rate (%) on BCD',swsAmount:'SWS',otherDuty:'Other customs duties',cessAmount:'Additional cess',dutyAmount:'Duty',taxAmount:'Import tax'};
+function activeCustomsEvidence(k,c){
+ if(model.customsMode==='generic')return ['dutyAmount','taxAmount'].includes(k);
+ if(model.customsMode==='sg-gst')return ['value','dutyAmount','taxRate'].includes(k);
+ if(model.customsMode==='country-manual'&&importProfiles[model.destination]?.kind!=='legacy')return ['value',model.destination==='US'?'dutyRate':'dutyAmount','otherDuty',...(['GB','DE','SA','AU'].includes(model.destination)?['taxAdjustment']:[]),...(model.destination==='US'?[]:['taxRate'])].includes(k);
+ if(k==='value')return c.mode==='manual';if(k==='adjustment')return c.mode==='quote';if(k==='customsFx')return (c.mode==='quote'?model.currency:c.valueCurrency)!==customsCurrency();
+ if(['dutyRate','taxRate','taxAdjustment'].includes(k))return true;
+ if(model.destination!=='IN')return false;
+ if(['otherDuty','cessAmount'].includes(k))return true;
+ const manual=!!c.swsAmount||c.evidence?.swsAmount?.status==='Not applicable';
+ if(k==='swsAmount')return manual||Number(c.otherDuty)>0;if(k==='swsRate')return !manual;
+ return false;
+}
+const money=(v,c=model.currency)=>v==null?'—':`${c} ${v.format(currencyDigits(c))}`;
+function metric(p,title,value,sub=''){const d=el('div',null,'metric');d.append(el('span',t(title)),el('strong',value));if(sub)d.append(el('p',sub));p.append(d);}
+function kv(p,rows){const dl=el('dl');for(const [k,v] of rows)dl.append(el('dt',t(k)),el('dd',v));p.append(dl);}
+function notices(p,title,items){if(!items?.length)return;const d=detail(p,title,true),ul=el('ul');d.classList.add('print-notice');for(const x of items)ul.append(el('li',translateDiagnostic(x,lang)));d.append(ul);}
+function renderResult(r){const p=$('results');p.replaceChildren(el('p','BBXNexus EXIM Calc','print-only print-brand'),el('h2',t('Estimate results')));if(r.unsupported){p.append(el('p',t('Unsupported corridor or Incoterm'),'errors'));$('print').disabled=true;return;}if(r.errors.length){p.append(el('p',phrase('Invalid inputs — no numeric result issued.','अवैध इनपुट — संख्यात्मक निकाल दिलेला नाही.'),'errors'));notices(p,'Input errors',r.errors);$('print').disabled=true;return;}
+ p.append(el('p',t(!r.buyerComplete?'Partial estimate':r.compliance.length?'Cost estimate · compliance incomplete':'Cost estimate · manual inputs'),'result-status'),el('p',`${model.dispatch} → ${model.destination} · ${r.scope} · ${t(model.mode)}`,'print-meta'));
+ const partial=complete=>complete?'':phrase('Partial known subtotal; missing costs excluded.','ज्ञात अपूर्ण उपएकूण; न दिलेले खर्च वगळले.');
+ metric(p,'Seller break-even',money(r.sellerCost),partial(r.sellerComplete));metric(p,'Target export quote',money(r.quote),partial(r.sellerComplete));metric(p,phrase('Seller profit','विक्रेत्याचा नफा'),money(r.quote?r.quote.sub(r.sellerCost):null),partial(r.sellerComplete));metric(p,'Buyer landed-cost estimate',money(r.landed),partial(r.buyerComplete));
+ if(r.cap){metric(p,'Maximum supplier rate',r.cap.error?'—':`${r.cap.currency} ${r.cap.rate} / ${t(r.cap.unit)}`,translateDiagnostic(r.cap.error,lang)||`${r.cap.item} · ${t(r.cap.scope)} / ${t(r.cap.basis)} · ${r.cap.scope==='quote'?r.scope:phrase('landed incl. listed buyer charges','दिलेल्या खरेदीदार खर्चासह पोहोच खर्च')} · ${phrase('achieved','मोजलेले')} ${money(r.cap.achieved)}`);if(r.cap.fixedValuation)p.append(el('p',phrase('Cap assumes declared customs values stay fixed. Recheck if valuation changes.','मर्यादेसाठी घोषित सीमाशुल्क मूल्य स्थिर गृहीत आहे. बदलल्यास पुन्हा तपासा.'),'hint'));}
+ if(r.payment){const pd=detail(p,'Payment schedule',true);pd.classList.add('print-payment');kv(pd,[['Payment method',t(paymentMethods[r.payment.method])],['Advance payment',money(r.payment.advance)],['Balance payment',money(r.payment.balance)],['Balance days after shipment',r.payment.days?.format(0)||'—'],[phrase('Balance due date','उर्वरित रकमेची तारीख'),r.payment.balanceDueDate||'—'],['Financing cost',money(r.payment.finance)]]);if(r.payment.rows)for(const x of r.payment.rows)pd.append(el('p',`${x.label} · ${phrase('day','दिवस')} ${x.day.format(0)}${x.dueDate?' · '+x.dueDate:''} · ${x.percent.format(2)}% · ${money(x.amount)}`,'small'));}const totals=el('div',null,'result-line print-totals');kv(totals,[['Seller total outlay',money(r.sellerOutlay)],['Separate reimbursements',money(r.reimbursements)],['Buyer direct costs (incl. duty/tax)',money(r.buyerDirect)],['markup',r.markup?r.markup.format(2)+'%':'—'],['margin',r.margin?r.margin.format(2)+'%':'—']]);p.append(totals);const fxAudit=detail(p,'Commercial FX',true);fxAudit.append(el('p',phrase('Manually entered rates (user assumptions), reporting currency per foreign unit.','मॅन्युअल दर (वापरकर्त्याचे गृहीतक), प्रति परकीय एकक हिशोबाचे चलन.'),'small'));for(const c of currencies.filter(c=>c!==model.currency&&model.fx[c]))fxAudit.append(el('p',`${c} → ${model.currency}: ${model.fx[c]}`,'small'));
+ for(const l of r.lines){const d=el('div',null,'result-line print-item');d.append(el('h3',l.it.description||l.label),el('p',`${l.it.quantity||'—'} ${t(l.it.unit)} ${phrase('purchased','खरेदी')} · ${l.it.saleable||'—'} ${phrase('saleable','विक्रीयोग्य')} · ${l.it.invoiced||'—'} ${phrase('invoiced','बिलातील')} · ${phrase('origin','मूळ')} ${l.it.origin||'—'}`,'small'));const per=(v,q)=>v&&q?money(v.div(q))+' / '+t(l.it.unit):'—';const compact=el('div',null,'print-only');const india=model.destination==='IN'&&model.customsMode!=='generic';const hasOther=india||(model.customsMode==='country-manual'&&['US','GB','DE','SA','CN','AU'].includes(model.destination));kv(compact,[['Target export quote',money(l.quote)],['Per invoiced unit',per(l.quote,l.inv)],['Buyer landed-cost estimate',money(l.landed)],['Customs value',money(l.customs.value,l.customs.currency)],['Duty',money(l.customs.duty,l.customs.currency)],...(hasOther?[['Other customs duties',money(l.customs.other,l.customs.currency)]]:[]),...(india?[['SWS',money(l.customs.sws,l.customs.currency)],['Additional cess',money(l.customs.cess,l.customs.currency)]]:[]),['Tax base',money(l.customs.taxBase,l.customs.currency)],['Import tax',money(l.customs.tax,l.customs.currency)]]);d.append(compact);kv(d,[['Supplier / production rate',`${l.it.supplierCurrency} ${l.it.supplierRate||'—'} / ${t(l.it.unit)}`],['Seller break-even',money(l.breakEven)],['Per invoiced unit',per(l.breakEven,l.inv)],['Per saleable unit',per(l.breakEven,l.sale)],['Target export quote',money(l.quote)],['Per invoiced unit',per(l.quote,l.inv)],['Per saleable unit',per(l.quote,l.sale)],['Buyer landed-cost estimate',money(l.landed)],['Per invoiced unit',per(l.landed,l.inv)],['Per saleable unit',per(l.landed,l.sale)],['Separate reimbursements',money(l.extra)],['Customs value',money(l.customs.value,l.customs.currency)],['Duty',money(l.customs.duty,l.customs.currency)+' @ '+(l.customs.dutyRate?.format(4)||'—')+'%'],['Tax base',money(l.customs.taxBase,l.customs.currency)],['Import tax',money(l.customs.tax,l.customs.currency)+' @ '+(l.customs.taxRate?.format(4)||'—')+'%'],['Commercial payment FX',l.customs.commercialFx?.format(6)||'—'],['Valuation mode',model.customsMode==='country-manual'&&importProfiles[model.destination]?.kind!=='legacy'?phrase('Limited country-specific manual basis','मर्यादित देशनिहाय मॅन्युअल आधार'):model.customsMode==='sg-gst'?phrase('Singapore manual GST base','सिंगापूर मॅन्युअल GST आधार'):model.customsMode==='generic'?phrase('Manual duty and tax amounts','मॅन्युअल शुल्क आणि कर रक्कम'):l.it.customs.mode==='quote'?phrase(`Quote + ${customsCurrency()} adjustment`,`कोटेशन + ${customsCurrency()} समायोजन`):t('manual')],[`Customs FX (${customsCurrency()} per 1 input currency)`,(l.it.customs.mode==='manual'?l.it.customs.valueCurrency:model.currency)===customsCurrency()?'1':l.it.customs.customsFx||'—'],[model.customsMode==='generic'?phrase('Customs assumptions','सीमाशुल्क गृहीतके'):l.it.customs.mode==='manual'?'Manual declared value':`Quote adjustment (${customsCurrency()})`,model.customsMode==='generic'?phrase('Manual amounts; no valuation inferred','मॅन्युअल रक्कम; मूल्यांकन गृहीत नाही'):l.it.customs.mode==='manual'?`${l.it.customs.value||'—'} ${l.it.customs.valueCurrency}`:l.it.customs.adjustment||'—'],['Tax base selection',t(l.it.customs.taxBase)],[`Tax base adjustment (${customsCurrency()})`,l.it.customs.taxAdjustment||'—']]);if(model.customsMode==='country-manual'&&importProfiles[model.destination]?.kind!=='legacy')kv(d,[[phrase('Other import duties and taxes','इतर आयात शुल्क व कर'),money(l.customs.other,l.customs.currency)]]);if(model.destination==='IN'&&model.customsMode!=='generic')kv(d,[['SWS',money(l.customs.sws,'INR')],['Other customs duties',money(l.customs.other,'INR')],['Additional cess',money(l.customs.cess,'INR')]]);d.append(el('p',phrase('Import tax payer: ','आयात कर भरणारा: ')+t(r.importPayer),'small'));const e=detail(d,'Evidence audit',true);for(const [k,n] of [['hs6','HS6'],['tariff','Tariff'],['documents','Documents'],['cepa',((model.dispatch==='IN'&&model.destination==='AE')||(model.dispatch==='AE'&&model.destination==='IN'))?'CEPA':phrase('Preference','प्राधान्य')]]){let st=evidenceStatus(l.it.evidence[k],k==='cepa');if(k==='hs6'&&!/^\d{6}$/.test(l.it.hs6)||k==='tariff'&&!/^\d{7,14}$/.test(l.it.tariff)||k==='cepa'&&st==='Verified source'&&(l.it.evidence[k].tariffLine!==l.it.tariff||l.it.origin!==model.dispatch))st='Missing';const ev=l.it.evidence[k];e.append(el('p',`${t(n)}: ${k==='hs6'?l.it.hs6||'—':k==='tariff'?l.it.tariff||'—':''} · ${t(st)}${ev.url?' · '+ev.url:''}${ev.date?' · '+ev.date:''}${ev.note?' · '+ev.note:''}${k==='cepa'?' · '+phrase('tariff line','टॅरिफ लाइन')+' '+(ev.tariffLine||'—')+' · '+phrase('origin rule','मूळ नियम')+' '+(ev.originRule||'—')+' · '+phrase('proof','पुरावा')+' '+(ev.proof||'—'):''}`,'small'));}for(const [k,ev] of Object.entries(l.it.customs.evidence)){const active=activeCustomsEvidence(k,l.it.customs);if(active)e.append(el('p',`${t(evidenceNames[k]||k)}: ${t(evidenceStatus(ev))}${ev.url?' · '+ev.url:''}${ev.date?' · '+ev.date:''}${ev.note?' · '+ev.note:''}`,'small'));}p.append(d);}
+ const audit=detail(p,'Charge audit',true);for(const c of r.charges){const raw=model.charges.find(x=>x.ref===c.ref);audit.append(el('p',`${c.ref} · ${t(c.category)} · ${t(c.payer)} · ${c.inQuote?phrase('in quote','कोटेशनमध्ये'):phrase('outside quote','कोटेशनबाहेर')} · ${raw.amount||'—'} ${raw.currency} / ${t(raw.basis)} · ${money(c.value)} · ${t(c.status)}${raw.evidence.url?' · '+raw.evidence.url:''}${raw.evidence.date?' · '+raw.evidence.date:''}${raw.evidence.note?' · '+raw.evidence.note:''}`,'small'));}
+ notices(p,'Missing seller inputs',r.sellerMissing);notices(p,'Missing buyer inputs',r.buyerMissing);notices(p,'Compliance gaps',r.compliance);notices(p,'Warnings',r.warnings);p.append(el('p',phrase('Totals use exact arithmetic; displayed unit prices are rounded for presentation only. No independent legal verification.','एकूण रक्कम अचूक गणिताने; प्रति एकक दाखवलेले दर फक्त प्रदर्शनासाठी राउंड. स्वतंत्र कायदेशीर पडताळणी नाही.'),'hint'));$('print').disabled=false;}
+function run(){try{last=calculate(model);dirty=false;renderResult(last);}catch(e){last=null;$('results').replaceChildren(el('p',phrase('Calculation failed: ','गणना अयशस्वी: ')+e.message,'errors'));$('print').disabled=true;}}
+function renderBanner(){$('banner').textContent=model.demo?phrase('FICTIONAL DEMO · Every rate is invented for testing. No live market price, verified tariff or commercial offer.','काल्पनिक उदाहरण · सर्व दर चाचणीसाठी बनवलेले. लाइव्ह बाजारभाव, पडताळलेला टॅरिफ किंवा व्यावसायिक ऑफर नाही.'):phrase('MANUAL ESTIMATE · No live data. Missing costs stay unknown.','मॅन्युअल अंदाज · लाइव्ह डेटा नाही. न दिलेले खर्च अज्ञात.');}
+function translate(){document.documentElement.lang=lang;$('quote-workspace').setAttribute('aria-label',phrase('Local quotations','स्थानिक कोटेशन्स'));$('summary').setAttribute('aria-label',phrase('Estimate summary','अंदाजाचा सारांश'));document.querySelectorAll('[data-t]').forEach(n=>{const k=n.dataset.t;if(!n.dataset.en)n.dataset.en=n.textContent;n.textContent=lang==='mr'?(mr[k]||n.dataset.en):n.dataset.en;});$('lang').textContent=lang==='en'?'मराठी':'English';document.querySelectorAll('#sources a').forEach((a,i)=>{a.textContent=t(sources[i][0]);});updateThemeButton();$('viewmode').textContent=t(advanced?'Quick mode':'Advanced mode');renderBanner();renderEditor();renderWorkspace();if(last)renderResult(last);else markDirty();}
+function updateThemeButton(){const dark=document.documentElement.classList.contains('dark');$('theme').textContent=dark?phrase('Light theme','उजळ थीम'):phrase('Dark theme','गडद थीम');$('theme').setAttribute('aria-pressed',String(dark));}
+$('theme').onclick=()=>{document.documentElement.classList.toggle('dark');updateThemeButton();};
+$('viewmode').onclick=()=>{advanced=!advanced;$('viewmode').textContent=t(advanced?'Quick mode':'Advanced mode');document.body.classList.toggle('advanced',advanced);renderEditor();};$('lang').onclick=()=>{lang=lang==='en'?'mr':'en';translate();};$('load').onclick=()=>{if(!confirmDiscard())return;unsaved=false;activeQuoteId=null;model=$('demo').value==='blank'?blankModel():example($('demo').value);renderBanner();renderEditor();renderWorkspace();run();};$('calc').onclick=run;$('quickcalc').onclick=()=>{run();$('summary').scrollIntoView({block:'start'});};$('print').onclick=()=>{if(last&&!dirty&&!last.errors.length)window.print();};for(const [name,url] of sources){const a=el('a',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';$('sources').append(a);}
+
+// Local workspace: all user-supplied strings are rendered as text, never HTML.
+let activeQuoteId=null, workspaceFilter='', compared=new Set(), workspaceOpen=false;
+function confirmDiscard(){return !unsaved||confirm(phrase('Discard unsaved changes?','जतन न केलेले बदल टाकून द्यायचे?'));}
+window.addEventListener('beforeunload',e=>{if(unsaved){e.preventDefault();e.returnValue='';}});
+function quoteId(){return globalThis.crypto?.randomUUID?.()||('q-'+Date.now()+'-'+Math.random().toString(36).slice(2));}
+function downloadFile(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function workspaceError(e){const message=e.name==='QuotaExceededError'?'Browser storage quota exceeded':e.name==='SecurityError'?'Browser storage unavailable':e.message;alert(phrase('Quotation workspace: ','कोटेशन संग्रह: ')+translateDiagnostic(message,lang));}
+function renderWorkspace(){
+ const host=$('quote-workspace');host.replaceChildren();const area=el('details');area.open=workspaceOpen;area.addEventListener('toggle',()=>{workspaceOpen=area.open});area.append(el('summary',phrase('Local quotations and backups','स्थानिक कोटेशन्स आणि बॅकअप')));host.append(area);
+ area.append(el('p',phrase('Saved on this device, not encrypted. Browser storage may be cleared; export a backup.','कोटेशन्स या उपकरणावर असुरक्षित स्वरूपात जतन होतात. ब्राउझरचा डेटा पुसला जाऊ शकतो; बॅकअप निर्यात करा.'),'hint'));
+ const actions=el('div',null,'quote-actions');area.append(actions);
+ function action(en,mr,fn){const b=el('button',phrase(en,mr),'secondary');b.type='button';b.addEventListener('click',()=>{try{fn()}catch(e){workspaceError(e)}});actions.append(b);return b;}
+ const get=()=>readQuotes(localStorage), put=s=>writeQuotes(localStorage,s);
+ action('New quotation','नवीन कोटेशन',()=>{if(!confirmDiscard())return;unsaved=false;activeQuoteId=null;model=blankModel();renderBanner();renderEditor();run();renderWorkspace()});
+ action('Save draft','मसुदा जतन करा',()=>{const s=get();let old=s.quotes.find(q=>q.id===activeQuoteId);const name=old?.name||prompt(phrase('Quotation name','कोटेशनचे नाव'));if(name===null)return;const q=newQuote(name,model,old?.id||quoteId(),new Date().toISOString());if(old)s.quotes[s.quotes.indexOf(old)]=q;else s.quotes.push(q);put(s);activeQuoteId=q.id;unsaved=false;renderWorkspace()});
+ action('Export current JSON','सध्याचे JSON निर्यात',()=>{const q=newQuote('Quotation',model,quoteId(),new Date().toISOString());downloadFile('quotation.json',JSON.stringify({schemaVersion:1,quotes:[q]},null,2),'application/json')});
+ action('Export cost sheet CSV','खर्च पत्रक CSV निर्यात',()=>downloadFile('cost-sheet.csv',quoteCsv(model,calculate(model)),'text/csv;charset=utf-8'));
+ action('Backup all JSON','सर्वांचा JSON बॅकअप',()=>downloadFile('quotation-backup.json',JSON.stringify(get(),null,2),'application/json'));
+ const upload=el('input');upload.type='file';upload.accept='.json,application/json';upload.hidden=true;area.append(upload);
+ action('Import JSON','JSON आयात',()=>upload.click());
+ upload.addEventListener('change',async()=>{try{const f=upload.files[0];if(!f)return;if(f.size>1024*1024)throw Error('File exceeds 1 MB');const imported=parseStore(await f.text()),s=get();for(const q of imported.quotes){q.id=quoteId();s.quotes.push(q);}put(s);renderWorkspace()}catch(e){workspaceError(e)}finally{upload.value=''}});
+ const csvUpload=el('input');csvUpload.type='file';csvUpload.accept='.csv,text/csv';csvUpload.hidden=true;area.append(csvUpload);
+ action('Import item CSV','वस्तू CSV आयात',()=>csvUpload.click());
+ action('Download item CSV template','वस्तू CSV नमुना डाउनलोड',()=>downloadFile('item-import-template.csv','dispatch,destination,reportingCurrency,description,origin,unit,quantity,saleable,invoiced,supplierRate,supplierCurrency\nUS,GB,GBP,Fictional bolts,US,piece,10,9,9,3,USD\n','text/csv;charset=utf-8'));
+ area.append(el('p',phrase('Item CSV creates a new partial draft. The template contains fictional data. Cost-sheet CSV is a report; use JSON for a complete backup.','वस्तू CSV नवीन अपूर्ण मसुदा तयार करते. नमुन्यात काल्पनिक माहिती आहे. खर्चपत्रक CSV हा अहवाल आहे; संपूर्ण बॅकअपसाठी JSON वापरा.'),'hint'));
+ csvUpload.addEventListener('change',async()=>{try{const f=csvUpload.files[0];if(!f)return;if(f.size>1024*1024)throw Error('File exceeds 1 MB');const incoming=importItemCsv(await f.text());if(!confirmDiscard())return;model=incoming;activeQuoteId=null;unsaved=true;renderBanner();renderEditor();run();renderWorkspace();}catch(e){workspaceError(e)}finally{csvUpload.value=''}});
+ action('Delete all local data','सर्व स्थानिक डेटा पुसा',()=>{if(confirm(phrase('Delete every saved quotation and clear the open form in this browser? This cannot be undone.','या ब्राउझरमधील सर्व जतन कोटेशन्स आणि सध्याचा फॉर्म कायमचा पुसायचा?'))){clearQuotes(localStorage);activeQuoteId=null;unsaved=false;workspaceFilter='';compared.clear();model=blankModel();renderBanner();renderEditor();run();renderWorkspace()}});
+ const label=el('label',phrase('Search saved quotations','जतन कोटेशन्स शोधा'));label.htmlFor='quote-search';const search=el('input');search.id='quote-search';search.type='search';search.value=workspaceFilter;area.append(label,search);
+ const list=el('div',null,'quote-list');area.append(list);let store;
+ try{store=get()}catch(e){list.append(el('p',phrase('Storage unavailable: ','संचय उपलब्ध नाही: ')+translateDiagnostic(e.message,lang),'errors'));return}
+ function show(){list.replaceChildren();const visible=store.quotes.filter(q=>q.name.toLocaleLowerCase().includes(workspaceFilter.toLocaleLowerCase()));if(!visible.length)list.append(el('p',phrase('No saved quotations found.','जतन कोटेशन सापडले नाही.')));
+  for(const q of visible){const row=el('div',null,'quote-row'),title=el('strong',q.name+(q.id===activeQuoteId?' • '+phrase('open','उघडे'):''));row.append(title,el('span',q.updatedAt.slice(0,10),'hint'));
+   const add=(en,mr,fn)=>{const b=el('button',phrase(en,mr),'secondary');b.type='button';b.onclick=()=>{try{fn()}catch(e){workspaceError(e)}};row.append(b)};
+   add('Open','उघडा',()=>{if(!confirmDiscard())return;unsaved=false;model=newQuote(q.name,q.model,q.id,q.updatedAt).model;activeQuoteId=q.id;renderBanner();renderEditor();run();renderWorkspace()});
+   add('Rename','नाव बदला',()=>{const n=prompt(phrase('New quotation name','नवीन कोटेशन नाव'),q.name);if(n===null)return;const s=get(),i=s.quotes.findIndex(x=>x.id===q.id);s.quotes[i]=newQuote(n,q.model,q.id,new Date().toISOString());put(s);renderWorkspace()});
+   add('Duplicate','प्रत तयार करा',()=>{const s=get();s.quotes.push(newQuote(q.name+' copy',q.model,quoteId(),new Date().toISOString()));put(s);renderWorkspace()});
+   add('Delete','पुसा',()=>{const open=activeQuoteId===q.id;const promptText=phrase('Delete quotation: ','कोटेशन पुसा: ')+q.name+(open?phrase(' and clear the open form, including unsaved edits?',' आणि उघडा फॉर्म, जतन न केलेल्या बदलांसह, पुसायचा?'):'?');if(!confirm(promptText))return;const s=get();s.quotes=s.quotes.filter(x=>x.id!==q.id);put(s);compared.delete(q.id);if(open){activeQuoteId=null;unsaved=false;model=blankModel();renderBanner();renderEditor();run();}renderWorkspace()});
+   const l=el('label',phrase('Compare','तुलना')),check=el('input');check.type='checkbox';check.checked=compared.has(q.id);check.onchange=()=>{if(check.checked)compared.add(q.id);else compared.delete(q.id);show()};l.prepend(check);row.append(l);list.append(row);
+  }
+  const selected=store.quotes.filter(q=>compared.has(q.id));if(selected.length){const comparison=el('div',null,'comparison');comparison.append(el('h3',phrase('Scenario comparison','परिस्थिती तुलना')));for(const q of selected){try{const r=calculate(q.model);const label=r.unsupported||r.errors.length?phrase('Invalid estimate','अवैध अंदाज'):phrase('Quote','कोटेशन')+': '+(r.quote?q.model.currency+' '+r.quote.format(currencyDigits(q.model.currency)):'—')+' · '+phrase('Landed','पोहोच खर्च')+': '+(r.landed?q.model.currency+' '+r.landed.format(currencyDigits(q.model.currency)):'—')+(r.buyerComplete?'':phrase(' (partial)',' (अपूर्ण)'));comparison.append(el('p',q.name+' — '+label))}catch(e){comparison.append(el('p',q.name+' — '+phrase('Invalid estimate','अवैध अंदाज')))}}list.append(comparison)}
+ }
+ search.addEventListener('input',()=>{workspaceFilter=search.value;show()});show();
+}
+
+renderBanner();renderEditor();renderWorkspace();run();
+
+return {};
+})();
+
+</script></body></html>

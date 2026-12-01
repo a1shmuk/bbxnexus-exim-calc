@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 2,
+  "payment": {
+    "method": "advance",
+    "advance": "100",
+    "days": "0",
+    "finance": "none",
+    "principal": "",
+    "annual": "",
+    "financeDays": "",
+    "payer": "seller"
+  },
+  "dispatch": "AE",
+  "destination": "IN",
+  "incoterm": "FCA",
+  "namedPlace": "Fictional carrier terminal, Dubai, UAE",
+  "mode": "sea",
+  "currency": "INR",
+  "fx": {
+    "AED": "23",
+    "USD": "84",
+    "EUR": "",
+    "GBP": "",
+    "INR": ""
+  },
+  "profit": {
+    "mode": "markup",
+    "rate": "10"
+  },
+  "cap": {
+    "scope": "quote",
+    "basis": "unit",
+    "itemId": "item-1",
+    "amount": ""
+  },
+  "items": [
+    {
+      "id": "item-1",
+      "description": "Fictional electronic enclosures",
+      "origin": "AE",
+      "hs6": "",
+      "tariff": "",
+      "unit": "piece",
+      "quantity": "100",
+      "saleable": "100",
+      "invoiced": "100",
+      "weight": "1",
+      "supplierRate": "35",
+      "supplierCurrency": "AED",
+      "evidence": {
+        "hs6": {
+          "status": "Missing"
+        },
+        "tariff": {
+          "status": "Missing"
+        },
+        "documents": {
+          "status": "Missing"
+        },
+        "cepa": {
+          "status": "Missing"
+        }
+      },
+      "customs": {
+        "mode": "manual",
+        "value": "100000",
+        "valueCurrency": "INR",
+        "customsFx": "",
+        "adjustment": "",
+        "dutyRate": "10",
+        "taxRate": "18",
+        "taxBase": "value+duty",
+        "taxAdjustment": "0",
+        "swsRate": "10",
+        "otherDuty": "0",
+        "cessAmount": "0",
+        "evidence": {
+          "value": {
+            "status": "User assumption",
+            "note": "Fictional demonstration only"
+          },
+          "dutyRate": {
+            "status": "User assumption",
+            "note": "Fictional demonstration only"
+          },
+          "swsRate": {
+            "status": "User assumption",
+            "note": "Fictional demonstration only"
+          },
+          "otherDuty": {
+            "status": "User assumption",
+            "note": "Fictional demonstration only"
+          },
+          "taxRate": {
+            "status": "User assumption",
+            "note": "Fictional demonstration only"
+          },
+          "taxAdjustment": {
+            "status": "User assumption",
+            "note": "Fictional demonstration only"
+          },
+          "cessAmount": {
+            "status": "User assumption",
+            "note": "Fictional demonstration only"
+          },
+          "customsFx": {
+            "status": "Missing"
+          },
+          "adjustment": {
+            "status": "Missing"
+          }
+        }
+      }
+    }
+  ],
+  "charges": [
+    {
+      "ref": "packing",
+      "category": "packing",
+      "itemId": "all",
+      "payer": "seller",
+      "inQuote": true,
+      "basis": "shipment",
+      "currency": "INR",
+      "amount": "4000",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "handling",
+      "category": "handling",
+      "itemId": "all",
+      "payer": "seller",
+      "inQuote": true,
+      "basis": "shipment",
+      "currency": "INR",
+      "amount": "1000",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "inlandTransport",
+      "category": "inlandTransport",
+      "itemId": "all",
+      "payer": "seller",
+      "inQuote": true,
+      "basis": "shipment",
+      "currency": "INR",
+      "amount": "3000",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "exportClearance",
+      "category": "exportClearance",
+      "itemId": "all",
+      "payer": "seller",
+      "inQuote": true,
+      "basis": "shipment",
+      "currency": "INR",
+      "amount": "2000",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "freight",
+      "category": "freight",
+      "itemId": "all",
+      "payer": "buyer",
+      "inQuote": false,
+      "basis": "shipment",
+      "currency": "USD",
+      "amount": "300",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "insurance",
+      "category": "insurance",
+      "itemId": "all",
+      "payer": "buyer",
+      "inQuote": false,
+      "basis": "shipment",
+      "currency": "AED",
+      "amount": "30",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "destinationHandling",
+      "category": "destinationHandling",
+      "itemId": "all",
+      "payer": "buyer",
+      "inQuote": false,
+      "basis": "shipment",
+      "currency": "AED",
+      "amount": "100",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "localDelivery",
+      "category": "localDelivery",
+      "itemId": "all",
+      "payer": "buyer",
+      "inQuote": false,
+      "basis": "shipment",
+      "currency": "AED",
+      "amount": "120",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "bankFx",
+      "category": "bankFx",
+      "itemId": "all",
+      "payer": "seller",
+      "inQuote": true,
+      "basis": "shipment",
+      "currency": "INR",
+      "amount": "500",
+      "evidence": {
+        "status": "User assumption",
+        "note": "Fictional demonstration only"
+      }
+    },
+    {
+      "ref": "importClearance",
+      "category": "importClearance",
+      "itemId": "all",
+      "payer": "buyer",
+      "inQuote": false,
+      "basis": "shipment",
+      "currency": "INR",
+      "amount": "",
+      "evidence": {
+        "status": "Not applicable",
+        "note": "Explicit demo assumption; no charge in this scenario"
+      }
+    },
+    {
+      "ref": "unloading",
+      "category": "unloading",
+      "itemId": "all",
+      "payer": "buyer",
+      "inQuote": false,
+      "basis": "shipment",
+      "currency": "INR",
+      "amount": "",
+      "evidence": {
+        "status": "Not applicable",
+        "note": "Explicit demo assumption; no charge in this scenario"
+      }
+    }
+  ],
+  "demo": true
+}

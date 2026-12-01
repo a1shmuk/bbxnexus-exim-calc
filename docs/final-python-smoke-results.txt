@@ -1,0 +1,15 @@
+PASS desktop: default machine quote, landed cost
+PASS desktop: reverse supplier ceiling
+PASS fixture: agri cap
+PASS language toggle
+PASS CIF supported and stale results invalidated
+PASS textile example
+PASS UAE → India customs
+PASS payment split
+PASS corridor change invalidates customs and charge evidence
+PASS blank input partial
+PASS missing charge partial
+PASS multi-line UI
+PASS mobile 390px: no horizontal overflow
+PASS print CSS: estimate visible, controls hidden
+PASS no JS exceptions or non-local resource requests

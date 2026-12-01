@@ -1,0 +1,107 @@
+Post-evidence-fix browser checks, fictional data
+Browser: chromium / phase4-evidence-browser
+PASS evidence audit shows only relevant, readable customs fields
+Browser: chromium / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: chromium / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: chromium / phase4-uae-vat-browser
+PASS UAE VAT duty base missing status and Marathi diagnostic
+Browser: chromium / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Browser: chromium / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Browser: chromium / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: chromium / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: firefox / phase4-evidence-browser
+PASS evidence audit shows only relevant, readable customs fields
+Browser: firefox / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: firefox / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: firefox / phase4-uae-vat-browser
+PASS UAE VAT duty base missing status and Marathi diagnostic
+Browser: firefox / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Browser: firefox / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Browser: firefox / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: firefox / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: webkit / phase4-evidence-browser
+PASS evidence audit shows only relevant, readable customs fields
+Browser: webkit / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: webkit / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: webkit / phase4-uae-vat-browser
+PASS UAE VAT duty base missing status and Marathi diagnostic
+Browser: webkit / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Browser: webkit / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Browser: webkit / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: webkit / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Final chromium: browser-acceptance
+PASS served fictional machine
+PASS mandatory agricultural fixture
+PASS language switch
+PASS viewport 320
+PASS viewport 360
+PASS viewport 390
+PASS viewport 768
+PASS viewport 1024
+PASS viewport 1440
+PASS theme and translation
+PASS initial keyboard focus
+PASS print CSS
+PASS standalone file
+PASS no JS exceptions or external requests
+Final chromium: security-browser
+PASS user text rendered without executing HTML
+Final chromium: keyboard-browser
+PASS keyboard focus, visible indicator, expansion and action
+Final chromium: accessibility-browser
+PASS axe quick-light (selected WCAG rules)
+PASS axe advanced-dark (selected WCAG rules)
+Final chromium: print-browser
+PASS print action and fictional A4 PDF generated (41864 bytes)
+ALL EVIDENCE CHECKS PASS

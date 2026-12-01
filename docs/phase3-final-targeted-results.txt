@@ -1,0 +1,76 @@
+Phase 3 post-fix targeted browser tests on fictional data, 2026-12-01
+Browser: chromium / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: chromium / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Browser: chromium / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: chromium / i18n-browser
+PASS Marathi dynamic validation error
+Browser: chromium / aria-browser
+PASS accessible names and live-region semantics
+Offline: chromium / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: firefox / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: firefox / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Browser: firefox / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: firefox / i18n-browser
+PASS Marathi dynamic validation error
+Browser: firefox / aria-browser
+PASS accessible names and live-region semantics
+Offline: firefox / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: webkit / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: webkit / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Browser: webkit / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: webkit / i18n-browser
+PASS Marathi dynamic validation error
+Browser: webkit / aria-browser
+PASS accessible names and live-region semantics
+Offline: webkit / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Print: chromium
+PASS print action and fictional A4 PDF generated (41864 bytes)
+ALL TARGETED TESTS PASS
+Final translation regression: chromium
+PASS Marathi dynamic validation error
+Final translation regression: firefox
+PASS Marathi dynamic validation error
+Final translation regression: webkit
+PASS Marathi dynamic validation error
+FINAL TRANSLATION REGRESSIONS PASS
+Final chromium: security-browser
+PASS user text rendered without executing HTML
+Final chromium: keyboard-browser
+PASS keyboard focus, visible indicator, expansion and action
+Final chromium: accessibility-browser
+PASS axe quick-light (selected WCAG rules)
+PASS axe advanced-dark (selected WCAG rules)
+FINAL SECURITY AND ACCESSIBILITY REGRESSIONS PASS

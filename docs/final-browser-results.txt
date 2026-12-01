@@ -1,0 +1,460 @@
+Final unchanged build browser suite — fictional data, 2026-12-01
+Standalone before: 78A224F8FD3EBF0D282E6CA16B238F0F23AA70B66C796DC2C5E7B370974F3E31
+Browser: chromium / browser-acceptance
+PASS served fictional machine
+PASS mandatory agricultural fixture
+PASS language switch
+PASS viewport 320
+PASS viewport 360
+PASS viewport 390
+PASS viewport 768
+PASS viewport 1024
+PASS viewport 1440
+PASS theme and translation
+PASS initial keyboard focus
+PASS print CSS
+PASS standalone file
+PASS no JS exceptions or external requests
+Browser: chromium / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: chromium / generic-browser
+PASS worldwide manual estimate and save/reopen
+Browser: chromium / cashflow-browser
+PASS dated financing, interest, persistence
+Browser: chromium / terms-payment-browser
+PASS Incoterm EXW
+PASS Incoterm FCA
+PASS Incoterm FAS
+PASS Incoterm FOB
+PASS Incoterm CFR
+PASS Incoterm CIF
+PASS Incoterm CPT
+PASS Incoterm CIP
+PASS Incoterm DAP
+PASS Incoterm DPU
+PASS Incoterm DDP
+PASS DDP independent valuation
+PASS payment advance
+PASS payment split
+PASS payment tt
+PASS payment lcSight
+PASS payment lcUsance
+PASS payment dp
+PASS payment da
+PASS payment open
+PASS payment consignment
+PASS payment escrow
+PASS payment custom
+PASS payment milestones
+Browser: chromium / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Browser: chromium / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Browser: chromium / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Browser: chromium / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: chromium / storage-recovery-browser
+PASS delete-all clears open form and recovers corrupted local storage
+PASS quota error preserves unsaved form and storage
+Browser: chromium / i18n-browser
+PASS Marathi dynamic validation error
+Browser: chromium / unsaved-browser
+PASS unsaved changes require confirmation even after calculation
+Browser: chromium / delete-current-browser
+PASS deleting open quotation clears form and saved record
+Browser: chromium / aria-browser
+PASS accessible names and live-region semantics
+Browser: chromium / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: chromium / phase4-csv-browser
+PASS CSV item import and malformed report rejection
+Browser: chromium / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: chromium / phase4-evidence-browser
+PASS evidence audit shows only relevant, readable customs fields
+Browser: chromium / phase4-switch-browser
+PASS currency, route, origin and Incoterm reset stale monetary inputs
+Browser: chromium / phase4-switch-extra-browser
+PASS charge currency, DDP route confirmation, and financed cash-flow currency changes
+Browser: chromium / phase4-uae-vat-browser
+PASS UAE VAT duty base missing status and Marathi diagnostic
+Browser: chromium / phase5-translation-browser
+PASS candidate version and dynamic FX diagnostic in Marathi and English
+Browser: chromium / phase5-translation-labels-browser
+PASS dynamic INR customs label translation
+Browser: chromium / phase5-focus-browser
+PASS keyboard focus retained across dynamic select rerender
+Offline: chromium / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+PASS offline workspace made no external requests
+Offline: chromium / generic-browser
+PASS worldwide manual estimate and save/reopen
+Offline: chromium / cashflow-browser
+PASS dated financing, interest, persistence
+Offline: chromium / terms-payment-browser
+PASS Incoterm EXW
+PASS Incoterm FCA
+PASS Incoterm FAS
+PASS Incoterm FOB
+PASS Incoterm CFR
+PASS Incoterm CIF
+PASS Incoterm CPT
+PASS Incoterm CIP
+PASS Incoterm DAP
+PASS Incoterm DPU
+PASS Incoterm DDP
+PASS DDP independent valuation
+PASS payment advance
+PASS payment split
+PASS payment tt
+PASS payment lcSight
+PASS payment lcUsance
+PASS payment dp
+PASS payment da
+PASS payment open
+PASS payment consignment
+PASS payment escrow
+PASS payment custom
+PASS payment milestones
+Offline: chromium / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Offline: chromium / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Offline: chromium / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Offline: chromium / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: firefox / browser-acceptance
+PASS served fictional machine
+PASS mandatory agricultural fixture
+PASS language switch
+PASS viewport 320
+PASS viewport 360
+PASS viewport 390
+PASS viewport 768
+PASS viewport 1024
+PASS viewport 1440
+PASS theme and translation
+PASS initial keyboard focus
+PASS print CSS
+PASS standalone file
+PASS no JS exceptions or external requests
+Browser: firefox / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: firefox / generic-browser
+PASS worldwide manual estimate and save/reopen
+Browser: firefox / cashflow-browser
+PASS dated financing, interest, persistence
+Browser: firefox / terms-payment-browser
+PASS Incoterm EXW
+PASS Incoterm FCA
+PASS Incoterm FAS
+PASS Incoterm FOB
+PASS Incoterm CFR
+PASS Incoterm CIF
+PASS Incoterm CPT
+PASS Incoterm CIP
+PASS Incoterm DAP
+PASS Incoterm DPU
+PASS Incoterm DDP
+PASS DDP independent valuation
+PASS payment advance
+PASS payment split
+PASS payment tt
+PASS payment lcSight
+PASS payment lcUsance
+PASS payment dp
+PASS payment da
+PASS payment open
+PASS payment consignment
+PASS payment escrow
+PASS payment custom
+PASS payment milestones
+Browser: firefox / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Browser: firefox / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Browser: firefox / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Browser: firefox / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: firefox / storage-recovery-browser
+PASS delete-all clears open form and recovers corrupted local storage
+PASS quota error preserves unsaved form and storage
+Browser: firefox / i18n-browser
+PASS Marathi dynamic validation error
+Browser: firefox / unsaved-browser
+PASS unsaved changes require confirmation even after calculation
+Browser: firefox / delete-current-browser
+PASS deleting open quotation clears form and saved record
+Browser: firefox / aria-browser
+PASS accessible names and live-region semantics
+Browser: firefox / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: firefox / phase4-csv-browser
+PASS CSV item import and malformed report rejection
+Browser: firefox / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: firefox / phase4-evidence-browser
+PASS evidence audit shows only relevant, readable customs fields
+Browser: firefox / phase4-switch-browser
+PASS currency, route, origin and Incoterm reset stale monetary inputs
+Browser: firefox / phase4-switch-extra-browser
+PASS charge currency, DDP route confirmation, and financed cash-flow currency changes
+Browser: firefox / phase4-uae-vat-browser
+PASS UAE VAT duty base missing status and Marathi diagnostic
+Browser: firefox / phase5-translation-browser
+PASS candidate version and dynamic FX diagnostic in Marathi and English
+Browser: firefox / phase5-translation-labels-browser
+PASS dynamic INR customs label translation
+Browser: firefox / phase5-focus-browser
+PASS keyboard focus retained across dynamic select rerender
+Offline: firefox / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+PASS offline workspace made no external requests
+Offline: firefox / generic-browser
+PASS worldwide manual estimate and save/reopen
+Offline: firefox / cashflow-browser
+PASS dated financing, interest, persistence
+Offline: firefox / terms-payment-browser
+PASS Incoterm EXW
+PASS Incoterm FCA
+PASS Incoterm FAS
+PASS Incoterm FOB
+PASS Incoterm CFR
+PASS Incoterm CIF
+PASS Incoterm CPT
+PASS Incoterm CIP
+PASS Incoterm DAP
+PASS Incoterm DPU
+PASS Incoterm DDP
+PASS DDP independent valuation
+PASS payment advance
+PASS payment split
+PASS payment tt
+PASS payment lcSight
+PASS payment lcUsance
+PASS payment dp
+PASS payment da
+PASS payment open
+PASS payment consignment
+PASS payment escrow
+PASS payment custom
+PASS payment milestones
+Offline: firefox / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Offline: firefox / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Offline: firefox / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Offline: firefox / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: webkit / browser-acceptance
+PASS served fictional machine
+PASS mandatory agricultural fixture
+PASS language switch
+PASS viewport 320
+PASS viewport 360
+PASS viewport 390
+PASS viewport 768
+PASS viewport 1024
+PASS viewport 1440
+PASS theme and translation
+PASS initial keyboard focus
+PASS print CSS
+PASS standalone file
+PASS no JS exceptions or external requests
+Browser: webkit / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+Browser: webkit / generic-browser
+PASS worldwide manual estimate and save/reopen
+Browser: webkit / cashflow-browser
+PASS dated financing, interest, persistence
+Browser: webkit / terms-payment-browser
+PASS Incoterm EXW
+PASS Incoterm FCA
+PASS Incoterm FAS
+PASS Incoterm FOB
+PASS Incoterm CFR
+PASS Incoterm CIF
+PASS Incoterm CPT
+PASS Incoterm CIP
+PASS Incoterm DAP
+PASS Incoterm DPU
+PASS Incoterm DDP
+PASS DDP independent valuation
+PASS payment advance
+PASS payment split
+PASS payment tt
+PASS payment lcSight
+PASS payment lcUsance
+PASS payment dp
+PASS payment da
+PASS payment open
+PASS payment consignment
+PASS payment escrow
+PASS payment custom
+PASS payment milestones
+Browser: webkit / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Browser: webkit / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Browser: webkit / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Browser: webkit / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Browser: webkit / storage-recovery-browser
+PASS delete-all clears open form and recovers corrupted local storage
+PASS quota error preserves unsaved form and storage
+Browser: webkit / i18n-browser
+PASS Marathi dynamic validation error
+Browser: webkit / unsaved-browser
+PASS unsaved changes require confirmation even after calculation
+Browser: webkit / delete-current-browser
+PASS deleting open quotation clears form and saved record
+Browser: webkit / aria-browser
+PASS accessible names and live-region semantics
+Browser: webkit / phase4-aria-browser
+PASS Marathi document language, ARIA labels and print output
+Browser: webkit / phase4-csv-browser
+PASS CSV item import and malformed report rejection
+Browser: webkit / phase4-csv-xss-browser
+PASS CSV HTML payload displayed as inert input without external requests
+Browser: webkit / phase4-evidence-browser
+PASS evidence audit shows only relevant, readable customs fields
+Browser: webkit / phase4-switch-browser
+PASS currency, route, origin and Incoterm reset stale monetary inputs
+Browser: webkit / phase4-switch-extra-browser
+PASS charge currency, DDP route confirmation, and financed cash-flow currency changes
+Browser: webkit / phase4-uae-vat-browser
+PASS UAE VAT duty base missing status and Marathi diagnostic
+Browser: webkit / phase5-translation-browser
+PASS candidate version and dynamic FX diagnostic in Marathi and English
+Browser: webkit / phase5-translation-labels-browser
+PASS dynamic INR customs label translation
+Browser: webkit / phase5-focus-browser
+PASS keyboard focus retained across dynamic select rerender
+Offline: webkit / workspace-browser
+PASS save and reload
+PASS edit and reopen
+PASS rename duplicate compare and search
+PASS JSON backup and CSV download
+PASS JSON import
+PASS delete and delete-all
+PASS malicious JSON rejected without mutation
+PASS offline workspace made no external requests
+Offline: webkit / generic-browser
+PASS worldwide manual estimate and save/reopen
+Offline: webkit / cashflow-browser
+PASS dated financing, interest, persistence
+Offline: webkit / terms-payment-browser
+PASS Incoterm EXW
+PASS Incoterm FCA
+PASS Incoterm FAS
+PASS Incoterm FOB
+PASS Incoterm CFR
+PASS Incoterm CIF
+PASS Incoterm CPT
+PASS Incoterm CIP
+PASS Incoterm DAP
+PASS Incoterm DPU
+PASS Incoterm DDP
+PASS DDP independent valuation
+PASS payment advance
+PASS payment split
+PASS payment tt
+PASS payment lcSight
+PASS payment lcUsance
+PASS payment dp
+PASS payment da
+PASS payment open
+PASS payment consignment
+PASS payment escrow
+PASS payment custom
+PASS payment milestones
+Offline: webkit / jurisdiction-browser
+PASS US limited country estimate UI
+PASS GB limited country estimate UI
+PASS DE limited country estimate UI
+PASS SA limited country estimate UI
+PASS CN limited country estimate UI
+PASS AU limited country estimate UI
+Offline: webkit / singapore-browser
+PASS Singapore GST UI, saved draft, and country change clearing
+Offline: webkit / global-india-uae-browser
+PASS IN country model with US dispatch
+PASS AE country model with US dispatch
+Offline: webkit / india-sws-browser
+PASS India SWS missing, manual assessment and saved draft
+Chromium specific: security-browser
+PASS user text rendered without executing HTML
+Chromium specific: keyboard-browser
+PASS keyboard focus, visible indicator, expansion and action
+Chromium specific: accessibility-browser
+PASS axe quick-light (selected WCAG rules)
+PASS axe advanced-dark (selected WCAG rules)
+Chromium specific: print-browser
+PASS print action and fictional A4 PDF generated (41864 bytes)
+Standalone after: 78A224F8FD3EBF0D282E6CA16B238F0F23AA70B66C796DC2C5E7B370974F3E31
+ALL FINAL BROWSER SUITES PASS

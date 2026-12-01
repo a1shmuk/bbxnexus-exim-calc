@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+*.log
+__pycache__/
+private-quotes/
+*.local.json
+# Common local exports may contain private quotations.
+quotation.json
+quotation-backup.json
+cost-sheet.csv
+*.zip
